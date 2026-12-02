@@ -1,5 +1,6 @@
 package com.vknxworks.sumctrl.ui.nav
 
+import com.vknxworks.sumctrl.ui.theme.PulseStatusBar
 import com.vknxworks.sumctrl.ui.theme.pulseGlow
 import com.vknxworks.sumctrl.ui.theme.LocalCtrlColors
 import androidx.compose.animation.AnimatedVisibility
@@ -145,6 +146,7 @@ private fun MainScaffold() {
                     onSelect = ::selectTab,
                 )
             }
+            PulseStatusBar(LocalCtrlColors.current.isDark)
         }
     }
 }
