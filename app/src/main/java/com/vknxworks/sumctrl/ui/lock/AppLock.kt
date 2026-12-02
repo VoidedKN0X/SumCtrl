@@ -1,5 +1,6 @@
 package com.vknxworks.sumctrl.ui.lock
 
+import com.vknxworks.sumctrl.ui.theme.pulseBackground
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
@@ -689,7 +690,7 @@ private fun PinPadScreen(
     bottom: @Composable () -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
-    Surface(Modifier.fillMaxSize().blockTouches(), color = CtrlColors.Background) {
+    Surface(Modifier.fillMaxSize().blockTouches().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent) {
         BoxWithConstraints(Modifier.fillMaxSize().systemBarsPadding()) {
             Column(
                 Modifier

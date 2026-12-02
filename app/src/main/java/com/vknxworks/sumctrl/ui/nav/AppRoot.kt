@@ -1,5 +1,6 @@
 package com.vknxworks.sumctrl.ui.nav
 
+import com.vknxworks.sumctrl.ui.theme.pulseBackground
 import com.vknxworks.sumctrl.ui.theme.PulseStatusBar
 import com.vknxworks.sumctrl.ui.theme.pulseGlow
 import com.vknxworks.sumctrl.ui.theme.LocalCtrlColors
@@ -73,7 +74,7 @@ import com.vknxworks.sumctrl.ui.tools.ToolsScreen
 
 @Composable
 fun AppRoot() {
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent) {
         MainScaffold()
     }
 }
@@ -113,7 +114,7 @@ private fun MainScaffold() {
                 // Tablets and unfolded foldables: a side rail.
                 Row(Modifier.fillMaxSize()) {
                     NavigationRail(
-                        containerColor = MaterialTheme.colorScheme.background,
+                        containerColor = androidx.compose.ui.graphics.Color.Transparent,
                         modifier = Modifier.fillMaxHeight().statusBarsPadding(),
                     ) {
                         Spacer(Modifier.weight(1f))
