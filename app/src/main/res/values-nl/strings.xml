@@ -406,4 +406,7 @@
     <string name="backup_restored">Instellingen geïmporteerd</string>
     <string name="backup_not_valid">Dit is geen SumCtrl-instellingenbestand, of het is beschadigd.</string>
     <string name="backup_too_new">Dit bestand komt van een nieuwere SumCtrl. Werk SumCtrl eerst bij.</string>
+    <string name="pulse_appearance">Weergave</string>
+    <string name="pulse_wallpaper">Kleur uit je achtergrond</string>
+    <string name="pulse_wallpaper_subtitle">Gebruik de kleur van je achtergrond als accentkleur in plaats van die van de app</string>
 </resources>

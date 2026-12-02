@@ -414,4 +414,7 @@
     <string name="backup_restored">Paramètres importés</string>
     <string name="backup_not_valid">Ce n\'est pas un fichier de paramètres SumCtrl, ou il est endommagé.</string>
     <string name="backup_too_new">Ce fichier provient d\'une version plus récente de SumCtrl. Mettez d\'abord SumCtrl à jour.</string>
+    <string name="pulse_appearance">Apparence</string>
+    <string name="pulse_wallpaper">Couleur du fond d\'écran</string>
+    <string name="pulse_wallpaper_subtitle">Utiliser la couleur de votre fond d\'écran comme couleur d\'accent au lieu de celle de l\'app</string>
 </resources>
