@@ -1,4 +1,5 @@
 package com.vknxworks.sumctrl.ui.nav
+import com.vknxworks.sumctrl.ui.theme.islandSource
 
 import com.vknxworks.sumctrl.ui.theme.pulseBackground
 import com.vknxworks.sumctrl.ui.theme.PulseStatusBar
@@ -197,7 +198,7 @@ private fun PhoneLayout(
 
 @Composable
 private fun AppNavHost(navController: NavHostController) {
-    NavHost(navController, startDestination = CalcRoute) {
+    NavHost(navController, startDestination = CalcRoute, modifier = Modifier.islandSource()) {
         composable<CalcRoute> { CalcScreen() }
         composable<ConvertRoute> { ConvertScreen() }
         composable<ToolsRoute> { ToolsScreen() }
