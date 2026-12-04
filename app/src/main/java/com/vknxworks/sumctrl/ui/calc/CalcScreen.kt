@@ -1,4 +1,7 @@
 package com.vknxworks.sumctrl.ui.calc
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -353,6 +356,10 @@ private fun Display(
                 main.length <= 24 -> 30.sp
                 else -> 26.sp
             }
+            // Easter egg: the classic upside-down calculator words flip the display over.
+            val digits = main.filter { it.isDigit() }
+            val flipped = state.evaluated && (digits == "80085" || digits == "5318008")
+            val flip by animateFloatAsState(if (flipped) 180f else 0f, tween(700), label = "flip")
             // Tap the sum to put the cursor there; the next key goes in at the cursor. Tapping a result makes it
             // editable again.
             Text(
@@ -364,6 +371,7 @@ private fun Display(
                 overflow = TextOverflow.Ellipsis,
                 onTextLayout = { layout = it },
                 modifier = Modifier
+                    .graphicsLayer { rotationZ = flip }
                     .semantics { contentDescription = main.ifEmpty { "0" } }
                     .pointerInput(line, state.evaluated, state.tokens.size) {
                         detectTapGestures(onTap = { pos ->
@@ -398,6 +406,8 @@ private fun Display(
             }
             val error = state.error
             val below = when {
+                // Easter egg: dividing by zero opens a small black hole.
+                error == CalcError.DIV_ZERO -> stringResource(R.string.egg_black_hole)
                 error != null -> stringResource(errorText(error))
                 preview != null -> "= " + fmt.result(preview)
                 else -> ""
