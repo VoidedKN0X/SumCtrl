@@ -79,7 +79,7 @@ fun ValuesSheet(fmt: NumFmt, current: BigDecimal?, onDismiss: () -> Unit, onPick
                 memory?.let { fmt.result(it) } ?: stringResource(R.string.values_memory_empty),
                 style = CtrlType.Readout.copy(fontSize = 22.sp, lineHeight = 28.sp),
                 color = if (memory != null) CtrlColors.Text else CtrlColors.Inactive,
-                maxLines = 1,
+                maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 13.sp, maxFontSize = 22.sp, stepSize = 1.sp),
             )
         }
         if (stored.values.isEmpty()) {

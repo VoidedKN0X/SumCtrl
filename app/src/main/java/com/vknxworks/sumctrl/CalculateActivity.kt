@@ -127,7 +127,7 @@ class CalculateActivity : ComponentActivity() {
                                 style = CtrlType.Readout.copy(fontSize = 34.sp, lineHeight = 40.sp),
                                 color = if (value != null) CtrlColors.Text else CtrlColors.Error,
                                 textAlign = TextAlign.End,
-                                maxLines = 2,
+                                maxLines = 2, overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }

@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vknxworks.sumctrl.R
@@ -479,7 +480,7 @@ private fun LoanLine(month: String, payment: String, interest: String, principal
     Row(Modifier.fillMaxWidth().topDivider().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(month, style = style, color = color, modifier = Modifier.weight(0.5f))
         listOf(payment, interest, principal, balance).forEach {
-            Text(it, style = style, color = color, textAlign = TextAlign.End, maxLines = 1, modifier = Modifier.weight(1f))
+            Text(it, style = style, color = color, textAlign = TextAlign.End, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         }
     }
 }

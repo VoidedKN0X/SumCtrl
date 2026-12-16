@@ -138,7 +138,7 @@ fun ProgrammerTool() {
                             style = CtrlType.Data.copy(fontSize = if (r == Radix.BIN) 13.sp else 17.sp),
                             color = if (on) CtrlColors.Text else CtrlColors.Muted,
                             textAlign = TextAlign.End,
-                            maxLines = 3,
+                            maxLines = 3, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -202,7 +202,7 @@ private fun ProgKeys(radix: Radix, press: ((ProgState) -> ProgState) -> Unit) {
                                 !k.enabled -> CtrlColors.Inactive
                                 else -> CtrlColors.Text
                             },
-                            maxLines = 1,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 17.sp, stepSize = 1.sp),
                         )
                     }
                 }
