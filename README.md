@@ -56,16 +56,6 @@ If the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X
 
 **Make it your calculator:** SumCtrl can sit next to your phone's own calculator, or replace it on your home screen and in the app drawer. To hide the old one, long-press it and choose **Uninstall** or **Disable** (some phones only allow disabling).
 
-## Getting started
-
-- **Calculator:** type your sum; the result shows underneath as you go. Tap **=** to finish it and save it to **History** (the clock button at the top). Tap **SCI** for the scientific keys and **DEG/RAD** to switch angle units.
-- **Convert:** pick a category, type a value and pick the two units. The swap button turns the result into the new input.
-- **Tools:** pick a tool and fill in the fields; results update as you type.
-- **Memory and named values:** open the scientific keys (**SCI**); the bottom row has MC, MR, M+, M− and **x=** for named values.
-- **Calculate from another app:** select a sum, then pick **Calculate** in the selection menu (sometimes under ⋮).
-
-Settings and About are behind your profile picture at the top right of every tab.
-
 ## Is it safe to install?
 
 - **Open source.** All of SumCtrl's code is in this repo, under the GPL-3.0 licence. Anyone can read it.
@@ -96,6 +86,16 @@ No camera, storage, location, contacts or notification permission.
 
 See [Privacy](#privacy) for what happens to your data.
 
+## Getting started
+
+- **Calculator:** type your sum; the result shows underneath as you go. Tap **=** to finish it and save it to **History** (the clock button at the top). Tap **SCI** for the scientific keys and **DEG/RAD** to switch angle units.
+- **Convert:** pick a category, type a value and pick the two units. The swap button turns the result into the new input.
+- **Tools:** pick a tool and fill in the fields; results update as you type.
+- **Memory and named values:** open the scientific keys (**SCI**); the bottom row has MC, MR, M+, M− and **x=** for named values.
+- **Calculate from another app:** select a sum, then pick **Calculate** in the selection menu (sometimes under ⋮).
+
+Settings and About are behind your profile picture at the top right of every tab.
+
 ## App lock
 
 Turn it on under **Settings > Privacy and security > App lock** (tap your profile picture at the top right, then **Settings**). It's off until you turn it on.
@@ -117,6 +117,10 @@ Turn it on under **Settings > Privacy and security > App lock** (tap your profil
 - Your history is stored encrypted on the phone (AES-256-GCM, with a key protected by the phone's secure hardware). That protects the file if it is ever copied off the phone; it works without a PIN and is separate from the app lock. Settings are an ordinary file: they hold nothing about your sums.
 - Copying a result puts it on Android's clipboard, only when you long-press it.
 - The Support, Report a bug, Source code and Licence links on the You page open in your browser, only when you tap them.
+
+## Security
+
+Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/SumCtrl/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
 
 ## How SumCtrl is made
 
