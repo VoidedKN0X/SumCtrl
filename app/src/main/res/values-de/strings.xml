@@ -169,6 +169,8 @@
     <string name="cat_power">Leistung</string>
     <string name="cat_fuel">Verbrauch</string>
     <string name="cat_angle">Winkel</string>
+    <string name="cat_torque">Drehmoment</string>
+    <string name="cat_frequency">Frequenz</string>
     <string name="u_millimetre">Millimeter</string>
     <string name="u_centimetre">Zentimeter</string>
     <string name="u_metre">Meter</string>
@@ -262,6 +264,16 @@
     <string name="u_radian">Radiant</string>
     <string name="u_gradian">Gon</string>
     <string name="u_turn">Umdrehung</string>
+    <string name="u_newton_metre">Newtonmeter</string>
+    <string name="u_kgf_metre">Kilopondmeter</string>
+    <string name="u_pound_foot">Pound-foot</string>
+    <string name="u_pound_inch">Pound-inch</string>
+    <string name="u_hertz">Hertz</string>
+    <string name="u_kilohertz">Kilohertz</string>
+    <string name="u_megahertz">Megahertz</string>
+    <string name="u_gigahertz">Gigahertz</string>
+    <string name="u_rpm">Umdrehungen pro Minute</string>
+    <string name="u_radian_per_s">Radiant pro Sekunde</string>
     <string name="tools_footer">Jedes Werkzeug funktioniert offline und rechnet exakt dezimal. Beträge werden nur bei der Anzeige auf Cent gerundet (die Kredittabelle rechnet in Cent, wie eine Bank).</string>
     <string name="tool_vat">MwSt.</string>
     <string name="tool_vat_sub">MwSt. aufschlagen oder herausrechnen: 21 %, 12 %, 6 % oder eigener Satz</string>
@@ -421,4 +433,24 @@
     <string name="island_reduce_transparency_subtitle">Feste Flächen statt Glas, nichts verschwommen</string>
     <!-- Easter eggs -->
     <string name="egg_black_hole">🕳️ Du hast durch null geteilt. Ein schwarzes Loch ist entstanden.</string>
+
+    <!-- Statistics on a list of numbers -->
+    <string name="tool_statistics">Statistik</string>
+    <string name="tool_statistics_sub">Durchschnitt, Median, Summe und Streuung einer Zahlenliste</string>
+    <string name="stats_numbers">Zahlen</string>
+    <string name="stats_paste">Einfügen</string>
+    <string name="stats_clear">Leeren</string>
+    <string name="stats_mean">Durchschnitt</string>
+    <string name="stats_count">Anzahl</string>
+    <string name="stats_sum">Summe</string>
+    <string name="stats_median">Median</string>
+    <string name="stats_lowest">Niedrigster Wert</string>
+    <string name="stats_highest">Höchster Wert</string>
+    <string name="stats_deviation_sample">Standardabweichung (Stichprobe)</string>
+    <string name="stats_deviation_all">Standardabweichung (alle Werte)</string>
+    <string name="stats_note">Trenne die Zahlen mit Leerzeichen, neuen Zeilen oder Semikolons. Was du hier eingibst, wird nicht gespeichert.</string>
+    <plurals name="stats_skipped">
+        <item quantity="one">%d Teil ist keine Zahl und wurde übersprungen</item>
+        <item quantity="other">%d Teile sind keine Zahlen und wurden übersprungen</item>
+    </plurals>
 </resources>

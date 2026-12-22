@@ -1,4 +1,14 @@
 package com.vknxworks.sumctrl.ui.calc
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.runtime.LaunchedEffect
+import com.vknxworks.sumctrl.data.calc.HardwareKey
+import com.vknxworks.sumctrl.data.calc.HardwareKeys
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.animateFloatAsState
@@ -159,17 +169,41 @@ fun CalcScreen() {
     val values = remember(stored) { c.values.lookup(stored) }
     val preview = remember(state, settings.degrees, values) { state.preview(settings.degrees, values) }
 
-    BoxWithConstraints(Modifier.fillMaxSize().statusBarsPadding()) {
+    // A hardware keyboard types too. The page itself holds the keyboard focus (nothing is drawn for it); a key
+    // you moved to with Tab or the arrows still takes Enter first.
+    val keyboardFocus = remember { FocusRequester() }
+    LaunchedEffect(historyOpen, valuesOpen) { if (!historyOpen && !valuesOpen) runCatching { keyboardFocus.requestFocus() } }
+
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .statusBarsPadding()
+            .focusRequester(keyboardFocus)
+            .onKeyEvent { e ->
+                val native = e.nativeKeyEvent
+                if (native.action != android.view.KeyEvent.ACTION_DOWN) return@onKeyEvent false
+                val modifier = native.isCtrlPressed || native.isAltPressed || native.isMetaPressed
+                when (val key = HardwareKeys.action(native.unicodeChar, native.keyCode, modifier)) {
+                    null -> false
+                    is HardwareKey.Edit -> { press(key.change); true }
+                    HardwareKey.Equals -> { onEqualsPressed(); true }
+                    HardwareKey.ClearAll -> { clearAll(); true }
+                }
+            }
+            .focusTarget(),
+    ) {
         // Read here: the Column below is not a BoxWithConstraints scope.
         val boxWidth = maxWidth
         val boxHeight = maxHeight
         val landscape = boxWidth > boxHeight
+        // A phone on its side: too low for a title, a display and the keys under each other, so they share the top row.
+        val compact = landscape && boxHeight < 480.dp
         val clearance = LocalBottomClearance.current
         val gap = 8.dp
 
         Column(Modifier.fillMaxSize()) {
             // Wordmark, History and the profile picture.
-            Row(
+            if (!compact) Row(
                 Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = Gutter, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -186,6 +220,8 @@ fun CalcScreen() {
                 degrees = settings.degrees,
                 scientific = settings.scientific,
                 showSciToggle = !landscape,
+                compact = compact,
+                onHistory = { historyOpen = true },
                 onToggleDegrees = { setDegrees(!settings.degrees) },
                 onToggleScientific = { setScientific(!settings.scientific) },
                 memory = stored.memory != null,
@@ -223,7 +259,7 @@ fun CalcScreen() {
 
             if (landscape) {
                 // Side by side: scientific keys on the left, the keypad on the right.
-                val avail = (boxHeight - 60.dp - 90.dp - clearance - 12.dp).coerceAtLeast(150.dp)
+                val avail = (boxHeight - (if (compact) 118.dp else 150.dp) - clearance - 12.dp).coerceAtLeast(150.dp)
                 val keyH = ((avail - gap * 4) / 5).coerceIn(32.dp, 64.dp)
                 Row(
                     Modifier.fillMaxWidth().padding(start = Gutter, end = Gutter, bottom = clearance + 12.dp),
@@ -297,7 +333,9 @@ private fun Display(
     degrees: Boolean,
     scientific: Boolean,
     showSciToggle: Boolean,
+    compact: Boolean,
     memory: Boolean,
+    onHistory: () -> Unit,
     onToggleDegrees: () -> Unit,
     onToggleScientific: () -> Unit,
     onBackspace: () -> Unit,
@@ -319,22 +357,16 @@ private fun Display(
         else -> null
     }
     val copiedLabel = stringResource(R.string.copy_result)
-    Column(
-        modifier.padding(horizontal = Gutter),
-        verticalArrangement = Arrangement.Bottom,
-        horizontalAlignment = Alignment.End,
-    ) {
+    val readout = @Composable { readoutModifier: Modifier ->
         Column(
-            Modifier
-                .weight(1f)
-                .fillMaxWidth()
+            readoutModifier
                 .clip(CtrlShapes.Card)
                 .combinedClickable(
                     onClick = {},
                     onLongClick = copyText?.let { t -> { onCopy(t) } },
                     onLongClickLabel = copiedLabel,
                 )
-                .padding(vertical = 8.dp),
+                .padding(vertical = if (compact) 0.dp else 8.dp),
             verticalArrangement = Arrangement.Bottom,
             horizontalAlignment = Alignment.End,
         ) {
@@ -344,12 +376,13 @@ private fun Display(
                     style = CtrlType.Data.copy(fontSize = 18.sp, lineHeight = 24.sp),
                     color = CtrlColors.Muted,
                     textAlign = TextAlign.End,
-                    maxLines = 2,
+                    maxLines = if (compact) 1 else 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(4.dp))
+                if (!compact) Spacer(Modifier.height(4.dp))
             }
             val size = when {
+                compact -> if (main.length <= 20) 34.sp else 22.sp
                 main.length <= 9 -> 56.sp
                 main.length <= 12 -> 46.sp
                 main.length <= 16 -> 36.sp
@@ -367,7 +400,7 @@ private fun Display(
                 style = CtrlType.Readout.copy(fontSize = size, lineHeight = size * 1.15f),
                 color = if (main.isEmpty()) CtrlColors.Inactive else CtrlColors.Text,
                 textAlign = TextAlign.End,
-                maxLines = 4,
+                maxLines = if (compact) 2 else 4,
                 overflow = TextOverflow.Ellipsis,
                 onTextLayout = { layout = it },
                 modifier = Modifier
@@ -412,7 +445,7 @@ private fun Display(
                 preview != null -> "= " + fmt.result(preview)
                 else -> ""
             }
-            Text(
+            if (below.isNotEmpty() || !compact) Text(
                 below,
                 style = CtrlType.Readout.copy(fontSize = 24.sp, lineHeight = 30.sp),
                 color = if (error != null) CtrlColors.Error else CtrlColors.Muted,
@@ -421,13 +454,53 @@ private fun Display(
                 overflow = TextOverflow.Ellipsis,
             )
         }
+    }
+    val angleChip = @Composable {
+        ModeChip(stringResource(if (degrees) R.string.mode_deg else R.string.mode_rad), stringResource(R.string.angle_unit_toggle), onToggleDegrees)
+    }
+    val memoryMark = @Composable {
+        if (memory) {
+            Text(
+                "M",
+                style = CtrlType.LabelStrong,
+                color = CtrlColors.AccentText,
+                modifier = Modifier.semantics { contentDescription = memoryInUse },
+            )
+        }
+    }
+    val backspaceKey = @Composable {
+        Box(
+            Modifier
+                .size(48.dp)
+                .clip(CtrlShapes.Control)
+                .combinedClickable(onClick = onBackspace, onLongClick = onClear, onLongClickLabel = stringResource(R.string.key_clear)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(Icons.AutoMirrored.Outlined.Backspace, stringResource(R.string.key_backspace), tint = CtrlColors.AccentText)
+        }
+    }
+    if (compact) {
+        // The number between the angle unit and the buttons; very large text would no longer fit in the height there is.
+        val density = LocalDensity.current
+        Row(modifier.padding(horizontal = Gutter), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            angleChip()
+            memoryMark()
+            CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.3f))) { readout(Modifier.weight(1f)) }
+            backspaceKey()
+            CtrlSquareButton(Icons.Outlined.History, stringResource(R.string.history), onClick = onHistory)
+            ProfileButton()
+        }
+        return
+    }
+    Column(modifier.padding(horizontal = Gutter), verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.End) {
+        readout(Modifier.weight(1f).fillMaxWidth())
         // DEG/RAD, the scientific keys and backspace.
         Row(
             Modifier.fillMaxWidth().padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            ModeChip(stringResource(if (degrees) R.string.mode_deg else R.string.mode_rad), stringResource(R.string.angle_unit_toggle), onToggleDegrees)
+            angleChip()
             if (showSciToggle) {
                 ModeChip(
                     stringResource(R.string.mode_sci),
@@ -437,24 +510,9 @@ private fun Display(
                     active = scientific,
                 )
             }
-            if (memory) {
-                Text(
-                    "M",
-                    style = CtrlType.LabelStrong,
-                    color = CtrlColors.AccentText,
-                    modifier = Modifier.semantics { contentDescription = memoryInUse },
-                )
-            }
+            memoryMark()
             Spacer(Modifier.weight(1f))
-            Box(
-                Modifier
-                    .size(48.dp)
-                    .clip(CtrlShapes.Control)
-                    .combinedClickable(onClick = onBackspace, onLongClick = onClear, onLongClickLabel = stringResource(R.string.key_clear)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Icons.AutoMirrored.Outlined.Backspace, stringResource(R.string.key_backspace), tint = CtrlColors.AccentText)
-            }
+            backspaceKey()
         }
     }
 }

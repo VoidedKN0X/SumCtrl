@@ -192,6 +192,8 @@
     <string name="cat_power">Power</string>
     <string name="cat_fuel">Fuel use</string>
     <string name="cat_angle">Angle</string>
+    <string name="cat_torque">Torque</string>
+    <string name="cat_frequency">Frequency</string>
     <string name="u_millimetre">Millimetre</string>
     <string name="u_centimetre">Centimetre</string>
     <string name="u_metre">Metre</string>
@@ -285,6 +287,16 @@
     <string name="u_radian">Radian</string>
     <string name="u_gradian">Gradian</string>
     <string name="u_turn">Turn</string>
+    <string name="u_newton_metre">Newton metre</string>
+    <string name="u_kgf_metre">Kilogram-force metre</string>
+    <string name="u_pound_foot">Pound-foot</string>
+    <string name="u_pound_inch">Pound-inch</string>
+    <string name="u_hertz">Hertz</string>
+    <string name="u_kilohertz">Kilohertz</string>
+    <string name="u_megahertz">Megahertz</string>
+    <string name="u_gigahertz">Gigahertz</string>
+    <string name="u_rpm">Revolutions per minute</string>
+    <string name="u_radian_per_s">Radian per second</string>
 
     <!-- Work tools -->
     <string name="tools_footer">Every tool works offline and uses exact decimal maths. Amounts are rounded to cents only when shown (the loan table works in cents, like a bank).</string>
@@ -461,4 +473,24 @@
     <string name="island_reduce_transparency_subtitle">Solid panels instead of glass, nothing blurred</string>
     <!-- Easter eggs -->
     <string name="egg_black_hole">🕳️ You divided by zero. A black hole opened.</string>
+
+    <!-- Statistics on a list of numbers -->
+    <string name="tool_statistics">Statistics</string>
+    <string name="tool_statistics_sub">Average, median, sum and spread of a list of numbers</string>
+    <string name="stats_numbers">Numbers</string>
+    <string name="stats_paste">Paste</string>
+    <string name="stats_clear">Clear</string>
+    <string name="stats_mean">Average</string>
+    <string name="stats_count">How many</string>
+    <string name="stats_sum">Sum</string>
+    <string name="stats_median">Median</string>
+    <string name="stats_lowest">Lowest</string>
+    <string name="stats_highest">Highest</string>
+    <string name="stats_deviation_sample">Standard deviation (sample)</string>
+    <string name="stats_deviation_all">Standard deviation (everything)</string>
+    <string name="stats_note">Separate the numbers with spaces, new lines or semicolons. Nothing you type here is saved.</string>
+    <plurals name="stats_skipped">
+        <item quantity="one">%d part isn\'t a number and was skipped</item>
+        <item quantity="other">%d parts aren\'t numbers and were skipped</item>
+    </plurals>
 </resources>

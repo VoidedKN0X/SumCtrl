@@ -1,12 +1,21 @@
 package com.vknxworks.sumctrl.ui.convert
 
+import com.vknxworks.sumctrl.ui.nav.ConvertRoute
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.platform.LocalConfiguration
+import kotlinx.coroutines.flow.first
+import com.vknxworks.sumctrl.ui.nav.ScrollToTopOnReselect
 import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -84,21 +93,33 @@ fun ConvertScreen() {
         toId = cat.defaultTo
     }
 
+    val page = rememberScrollState()
+    ScrollToTopOnReselect(ConvertRoute, page)
     Column(
         Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(page)
             .statusBarsPadding()
             .bottomClearance(),
     ) {
         TabTitle(stringResource(R.string.tab_convert))
 
         // Categories
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = Gutter, vertical = 6.dp),
+        val chips = rememberLazyListState(Units.all.indexOfFirst { it.id == categoryId }.coerceAtLeast(0))
+        // Turning the phone or another text size moves the chips: the chosen one comes back in view.
+        LaunchedEffect(LocalConfiguration.current) {
+            val at = Units.all.indexOfFirst { it.id == categoryId }
+            val row = snapshotFlow { chips.layoutInfo }.first { it.visibleItemsInfo.isNotEmpty() }
+            val chip = row.visibleItemsInfo.firstOrNull { it.index == at }
+            if (at >= 0 && (chip == null || chip.offset < row.viewportStartOffset || chip.offset + chip.size > row.viewportEndOffset)) chips.scrollToItem(at)
+        }
+        LazyRow(
+            Modifier.fillMaxWidth(),
+            state = chips,
+            contentPadding = PaddingValues(horizontal = Gutter, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Units.all.forEach { cat ->
+            items(Units.all, key = { it.id }) { cat ->
                 val selected = cat.id == categoryId
                 Box(
                     Modifier

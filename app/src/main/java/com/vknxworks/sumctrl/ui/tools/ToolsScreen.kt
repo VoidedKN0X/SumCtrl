@@ -1,5 +1,7 @@
 package com.vknxworks.sumctrl.ui.tools
 
+import com.vknxworks.sumctrl.ui.nav.ToolsRoute
+import com.vknxworks.sumctrl.ui.nav.ScrollToTopOnReselect
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,6 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.CurrencyExchange
 import androidx.compose.material.icons.outlined.DateRange
@@ -40,6 +43,7 @@ enum class Tool(val id: String, @StringRes val title: Int, @StringRes val subtit
     DATES("dates", R.string.tool_dates, R.string.tool_dates_sub, Icons.Outlined.DateRange),
     LOAN("loan", R.string.tool_loan, R.string.tool_loan_sub, Icons.Outlined.AccountBalance),
     CURRENCY("currency", R.string.tool_currency, R.string.tool_currency_sub, Icons.Outlined.CurrencyExchange),
+    STATISTICS("statistics", R.string.tool_statistics, R.string.tool_statistics_sub, Icons.Outlined.BarChart),
     PROGRAMMER("programmer", R.string.tool_programmer, R.string.tool_programmer_sub, Icons.Outlined.Code),
     ;
 
@@ -51,10 +55,12 @@ enum class Tool(val id: String, @StringRes val title: Int, @StringRes val subtit
 @Composable
 fun ToolsScreen() {
     val nav = LocalNavigator.current
+    val page = rememberScrollState()
+    ScrollToTopOnReselect(ToolsRoute, page)
     Column(
         Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(page)
             .statusBarsPadding()
             .bottomClearance(),
     ) {

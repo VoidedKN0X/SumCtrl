@@ -4,6 +4,27 @@ What changed in each SumCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.12.0 (2026-12-22)
+
+Checked on a phone before release: a hardware keyboard, torque, frequency and statistics results, landscape, the four languages, light, large text, and updating from 0.11 with everything kept.
+
+### Added
+- **Torque and frequency in the converter.** Torque: newton metre, kilogram-force metre, pound-foot and pound-inch. Frequency: hertz, kilohertz, megahertz, gigahertz, revolutions per minute and radians per second (6,000 rpm is exactly 100 Hz). The same two categories, with the same figures, as SumCtrl for Linux.
+- **Statistics** (Tools): type or paste a list of numbers and see how many there are, their sum, average, median, lowest, highest and standard deviation. Parts that aren't numbers are skipped and counted. Nothing you type there is saved.
+- **A hardware keyboard types on the calculator.** With a Bluetooth or USB keyboard (or in desktop mode): digits, `+ - * / ^ % ! ( )`, the point or comma, Enter or `=` for the result, Backspace, and Delete for AC. Keys held with Ctrl or Alt are left to Android.
+- **Tap the tab you're on to go back to the top** of Convert or Tools (the side rail in landscape does the same). The calculator is one fixed page, so nothing happens there.
+
+### Fixed
+- **Landscape on a phone:** the calculator didn't show the sum or the result at all, only keys. They are now on one line at the top, with memory, history and your profile beside them.
+- **The chosen category in the converter** could be scrolled out of sight after turning the phone or changing the text size or language.
+- **Turning the phone** on the Convert or Tools tab, or inside a tool, no longer starts the page again: the category, the units and what you typed stay.
+- **The selected tab's name** in the bottom bar could stay hidden after it hadn't fit once; it now shows whenever there is room.
+- **Side rail (landscape, tablets):** tab names keep a margin and end in an ellipsis instead of touching the edge.
+- Text fields ask the keyboard not to learn from what you type.
+
+### Behind the scenes
+- Releases are now signed with APK Signature Scheme v3 as well as v2 (same key: installs as an update). Every release build is checked for unexpected permissions, libraries with known vulnerabilities and logging, and the unit tests run before a release is built.
+
 ## v0.11.2 (2026-12-15)
 
 Checked on a phone with a debug build before this release was published: Back, the bottom bar, landscape, large text and Dutch. The settings switch change is checked in code only.

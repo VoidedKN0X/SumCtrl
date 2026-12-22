@@ -236,7 +236,32 @@ object Units {
         "deg", "rad",
     )
 
-    val all: List<Category> = listOf(length, mass, volume, temperature, area, speed, data, time, pressure, energy, power, fuel, angle)
+    private val torque = Category(
+        "torque", R.string.cat_torque,
+        listOf(
+            f("nm", R.string.u_newton_metre, "N·m", "1"),
+            f("kgfm", R.string.u_kgf_metre, "kgf·m", "9.80665"),
+            f("lbft", R.string.u_pound_foot, "lbf·ft", "1.3558179483314004"),
+            f("lbin", R.string.u_pound_inch, "lbf·in", "0.1129848290276167"),
+        ),
+        "nm", "lbft",
+    )
+
+    /** Counted in revolutions per minute, so that rpm and hertz convert exactly. */
+    private val frequency = Category(
+        "frequency", R.string.cat_frequency,
+        listOf(
+            f("hz", R.string.u_hertz, "Hz", "60"),
+            f("khz", R.string.u_kilohertz, "kHz", "60000"),
+            f("mhz", R.string.u_megahertz, "MHz", "60000000"),
+            f("ghz", R.string.u_gigahertz, "GHz", "60000000000"),
+            f("rpm", R.string.u_rpm, "rpm", "1"),
+            f("rads", R.string.u_radian_per_s, "rad/s", "9.549296585513720146133025802350861"),
+        ),
+        "rpm", "hz",
+    )
+
+    val all: List<Category> = listOf(length, mass, volume, temperature, area, speed, data, time, pressure, energy, power, fuel, angle, torque, frequency)
 
     fun category(id: String?): Category = all.firstOrNull { it.id == id } ?: length
 }

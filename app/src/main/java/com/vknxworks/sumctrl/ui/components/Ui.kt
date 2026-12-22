@@ -229,7 +229,8 @@ fun GroupRow(
                     subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = CtrlColors.Muted,
-                    maxLines = 3,
+                    // A row that only informs shows its whole text; one that opens something has the rest there.
+                    maxLines = if (onClick == null) Int.MAX_VALUE else 6,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -262,7 +263,10 @@ fun GroupSwitch(title: String, subtitle: String? = null, checked: Boolean, icon:
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
-            Icon(icon, null, Modifier.size(22.dp), tint = CtrlColors.Text)
+            // The same tile as in the other rows, so icons and titles line up within a card.
+            Box(Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)).background(PulseColors.Tile), contentAlignment = Alignment.Center) {
+                Icon(icon, null, Modifier.size(18.dp), tint = CtrlColors.Text)
+            }
             Spacer(Modifier.width(14.dp))
         }
         Column(Modifier.weight(1f)) {

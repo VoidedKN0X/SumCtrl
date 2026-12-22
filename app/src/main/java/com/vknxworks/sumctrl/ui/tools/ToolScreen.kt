@@ -39,7 +39,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vknxworks.sumctrl.R
 import com.vknxworks.sumctrl.container
 import com.vknxworks.sumctrl.data.NumFmt
+import com.vknxworks.sumctrl.data.tools.NumberList
 import com.vknxworks.sumctrl.data.tools.WorkMath
+import com.vknxworks.sumctrl.ui.components.CtrlTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.res.pluralStringResource
 import com.vknxworks.sumctrl.ui.components.ChoiceInput
 import com.vknxworks.sumctrl.ui.components.CtrlCard
 import com.vknxworks.sumctrl.ui.components.PickerField
@@ -101,10 +105,56 @@ fun ToolScreen(id: String) {
                 Tool.DATES -> DatesTool()
                 Tool.LOAN -> LoanTool(fmt)
                 Tool.CURRENCY -> CurrencyTool(fmt)
+                Tool.STATISTICS -> StatisticsTool(fmt)
                 Tool.PROGRAMMER -> Unit
             }
         }
     }
+}
+
+// ---------- Statistics ----------
+
+@Composable
+private fun ColumnScope.StatisticsTool(fmt: NumFmt) {
+    val context = LocalContext.current
+    var text by rememberSaveable { mutableStateOf("") }
+    val parsed = remember(text) { NumberList.parse(text) }
+    val stats = remember(parsed) { NumberList.stats(parsed.numbers) }
+
+    CtrlTextField(
+        value = text,
+        onValueChange = { text = it.take(NumberList.MAX_LENGTH) },
+        label = { Text(stringResource(R.string.stats_numbers)) },
+        minLines = 4,
+        // The full keyboard: a number pad has no Enter or space to separate them.
+        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
+        modifier = Modifier.fillMaxWidth().heightIn(max = 260.dp),
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        PillButton(
+            stringResource(R.string.stats_paste),
+            onClick = {
+                val clip = context.getSystemService(android.content.ClipboardManager::class.java)?.primaryClip
+                val pasted = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
+                if (pasted.isNotBlank()) text = (if (text.isBlank()) pasted else text.trimEnd() + "\n" + pasted).take(NumberList.MAX_LENGTH)
+            },
+        )
+        if (text.isNotEmpty()) PillButton(stringResource(R.string.stats_clear), onClick = { text = "" }, container = CtrlColors.Surface, content = CtrlColors.Text)
+    }
+    if (parsed.skipped > 0) FieldNote(pluralStringResource(R.plurals.stats_skipped, parsed.skipped, parsed.skipped))
+    if (stats != null) {
+        Results {
+            ResultRow(stringResource(R.string.stats_mean), fmt.number(stats.mean), emphasis = true)
+            ResultRow(stringResource(R.string.stats_count), fmt.number(BigDecimal(stats.count)))
+            ResultRow(stringResource(R.string.stats_sum), fmt.result(stats.sum))
+            ResultRow(stringResource(R.string.stats_median), fmt.number(stats.median))
+            ResultRow(stringResource(R.string.stats_lowest), fmt.result(stats.lowest))
+            ResultRow(stringResource(R.string.stats_highest), fmt.result(stats.highest))
+            ResultRow(stringResource(R.string.stats_deviation_sample), stats.deviationSample?.let { fmt.number(it) } ?: "—")
+            ResultRow(stringResource(R.string.stats_deviation_all), fmt.number(stats.deviationAll))
+        }
+    }
+    FieldNote(stringResource(R.string.stats_note))
 }
 
 // ---------- VAT ----------

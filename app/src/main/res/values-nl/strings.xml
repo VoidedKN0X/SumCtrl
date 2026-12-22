@@ -162,6 +162,8 @@
     <string name="cat_power">Vermogen</string>
     <string name="cat_fuel">Verbruik</string>
     <string name="cat_angle">Hoek</string>
+    <string name="cat_torque">Koppel</string>
+    <string name="cat_frequency">Frequentie</string>
     <string name="u_millimetre">Millimeter</string>
     <string name="u_centimetre">Centimeter</string>
     <string name="u_metre">Meter</string>
@@ -255,6 +257,16 @@
     <string name="u_radian">Radiaal</string>
     <string name="u_gradian">Gon</string>
     <string name="u_turn">Omwenteling</string>
+    <string name="u_newton_metre">Newtonmeter</string>
+    <string name="u_kgf_metre">Kilogramkracht-meter</string>
+    <string name="u_pound_foot">Pound-foot</string>
+    <string name="u_pound_inch">Pound-inch</string>
+    <string name="u_hertz">Hertz</string>
+    <string name="u_kilohertz">Kilohertz</string>
+    <string name="u_megahertz">Megahertz</string>
+    <string name="u_gigahertz">Gigahertz</string>
+    <string name="u_rpm">Omwentelingen per minuut</string>
+    <string name="u_radian_per_s">Radiaal per seconde</string>
     <string name="tools_footer">Elke tool werkt offline en rekent exact met decimalen. Bedragen worden pas bij het tonen op centen afgerond (de leningstabel rekent in centen, zoals een bank).</string>
     <string name="tool_vat">Btw</string>
     <string name="tool_vat_sub">Btw toevoegen of afhalen: 21 %, 12 %, 6 % of je eigen tarief</string>
@@ -413,4 +425,24 @@
     <string name="island_reduce_transparency_subtitle">Effen panelen in plaats van glas, niets wazig</string>
     <!-- Easter eggs -->
     <string name="egg_black_hole">🕳️ Je deelde door nul. Er ging een zwart gat open.</string>
+
+    <!-- Statistics on a list of numbers -->
+    <string name="tool_statistics">Statistiek</string>
+    <string name="tool_statistics_sub">Gemiddelde, mediaan, som en spreiding van een lijst getallen</string>
+    <string name="stats_numbers">Getallen</string>
+    <string name="stats_paste">Plakken</string>
+    <string name="stats_clear">Wissen</string>
+    <string name="stats_mean">Gemiddelde</string>
+    <string name="stats_count">Aantal</string>
+    <string name="stats_sum">Som</string>
+    <string name="stats_median">Mediaan</string>
+    <string name="stats_lowest">Laagste</string>
+    <string name="stats_highest">Hoogste</string>
+    <string name="stats_deviation_sample">Standaardafwijking (steekproef)</string>
+    <string name="stats_deviation_all">Standaardafwijking (alles)</string>
+    <string name="stats_note">Scheid de getallen met spaties, nieuwe regels of puntkomma\'s. Wat je hier typt, wordt niet bewaard.</string>
+    <plurals name="stats_skipped">
+        <item quantity="one">%d deel is geen getal en is overgeslagen</item>
+        <item quantity="other">%d delen zijn geen getallen en zijn overgeslagen</item>
+    </plurals>
 </resources>

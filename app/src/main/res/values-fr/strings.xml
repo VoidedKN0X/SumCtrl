@@ -169,6 +169,8 @@
     <string name="cat_power">Puissance</string>
     <string name="cat_fuel">Consommation</string>
     <string name="cat_angle">Angle</string>
+    <string name="cat_torque">Couple</string>
+    <string name="cat_frequency">Fréquence</string>
     <string name="u_millimetre">Millimètre</string>
     <string name="u_centimetre">Centimètre</string>
     <string name="u_metre">Mètre</string>
@@ -262,6 +264,16 @@
     <string name="u_radian">Radian</string>
     <string name="u_gradian">Grade</string>
     <string name="u_turn">Tour</string>
+    <string name="u_newton_metre">Newton-mètre</string>
+    <string name="u_kgf_metre">Kilogramme-force mètre</string>
+    <string name="u_pound_foot">Livre-pied</string>
+    <string name="u_pound_inch">Livre-pouce</string>
+    <string name="u_hertz">Hertz</string>
+    <string name="u_kilohertz">Kilohertz</string>
+    <string name="u_megahertz">Mégahertz</string>
+    <string name="u_gigahertz">Gigahertz</string>
+    <string name="u_rpm">Tours par minute</string>
+    <string name="u_radian_per_s">Radian par seconde</string>
     <string name="tools_footer">Chaque outil fonctionne hors ligne et calcule en décimal exact. Les montants ne sont arrondis au centime qu\'à l\'affichage (le tableau d\'emprunt calcule en centimes, comme une banque).</string>
     <string name="tool_vat">TVA</string>
     <string name="tool_vat_sub">Ajouter ou retirer la TVA : 21 %, 12 %, 6 % ou votre propre taux</string>
@@ -421,4 +433,25 @@
     <string name="island_reduce_transparency_subtitle">Des panneaux pleins au lieu du verre, sans flou</string>
     <!-- Easter eggs -->
     <string name="egg_black_hole">🕳️ Vous avez divisé par zéro. Un trou noir s\'est ouvert.</string>
+
+    <!-- Statistics on a list of numbers -->
+    <string name="tool_statistics">Statistiques</string>
+    <string name="tool_statistics_sub">Moyenne, médiane, somme et dispersion d\'une liste de nombres</string>
+    <string name="stats_numbers">Nombres</string>
+    <string name="stats_paste">Coller</string>
+    <string name="stats_clear">Effacer</string>
+    <string name="stats_mean">Moyenne</string>
+    <string name="stats_count">Quantité</string>
+    <string name="stats_sum">Somme</string>
+    <string name="stats_median">Médiane</string>
+    <string name="stats_lowest">Minimum</string>
+    <string name="stats_highest">Maximum</string>
+    <string name="stats_deviation_sample">Écart type (échantillon)</string>
+    <string name="stats_deviation_all">Écart type (ensemble)</string>
+    <string name="stats_note">Séparez les nombres par des espaces, des retours à la ligne ou des points-virgules. Rien de ce que vous tapez ici n\'est enregistré.</string>
+    <plurals name="stats_skipped">
+        <item quantity="one">%d élément n\'est pas un nombre et a été ignoré</item>
+        <item quantity="many">%d éléments ne sont pas des nombres et ont été ignorés</item>
+        <item quantity="other">%d éléments ne sont pas des nombres et ont été ignorés</item>
+    </plurals>
 </resources>
