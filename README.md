@@ -12,7 +12,12 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 ## Screenshots
 
-<img src=".github/assets/screenshots/1-calculator.png" alt="Calculator" width="200"> <img src=".github/assets/screenshots/2-scientific.png" alt="Scientific keypad" width="200"> <img src=".github/assets/screenshots/3-convert.png" alt="Unit converter" width="200"> <img src=".github/assets/screenshots/4-tools.png" alt="Tools" width="200">
+<p>
+<img src=".github/assets/screenshots/1-calculator.png" width="200" alt="Calculator">
+<img src=".github/assets/screenshots/2-convert.png" width="200" alt="Convert">
+<img src=".github/assets/screenshots/3-loan-table.png" width="200" alt="Loan table">
+<img src=".github/assets/screenshots/4-statistics.png" width="200" alt="Statistics">
+</p>
 
 ## Features
 
