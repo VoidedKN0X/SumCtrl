@@ -31,10 +31,19 @@ class AppContainer(val context: Context) {
      * that happens on a background thread, the first time the history is read or saved.
      */
     private val dataKeys = DataKeyStore(context.filesDir, KeystoreWrapper("sumctrl_data_at_rest"))
-    val history = HistoryRepository(context, appScope, dataKeys)
+    val history = HistoryRepository(context.filesDir, appScope, dataKeys, ::notSaved)
 
     /** The memory and the named values, encrypted at rest with the same key as the history. */
-    val values = ValuesRepository(context, appScope, dataKeys)
+    val values = ValuesRepository(context.filesDir, appScope, dataKeys, ::notSaved)
+
+    /** The history or a value can't be saved for now: said once, not for both. */
+    private var saidNotSaved = false
+    private fun notSaved() {
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            if (!saidNotSaved) android.widget.Toast.makeText(context, com.vknxworks.sumctrl.R.string.not_saved, android.widget.Toast.LENGTH_LONG).show()
+            saidNotSaved = true
+        }
+    }
 
     /** The calculator's line. Kept here so it survives switching tabs and rotating the phone. */
     val calc = MutableStateFlow(CalcState())
@@ -55,16 +64,34 @@ class AppContainer(val context: Context) {
     }
 
     /**
+     * The key behind the PIN can't be used any more and the fingerprint doesn't open the lock either. Unlike "Forgot
+     * PIN?" everything stays: nothing is encrypted with that key. The old lock stays until [pin] is saved, so cut off
+     * before that, this can be done again.
+     */
+    suspend fun replaceLostLock(pin: String): Unit = withContext(Dispatchers.Default) { vault.setUp(pin) }
+
+    /**
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so the history,
      * the memory and named values, the current sum and every setting are deleted and the lock turned off.
      */
-    suspend fun forgetEverything() {
-        history.clear()
-        values.clear()
+    suspend fun forgetEverything(): Boolean {
+        // Something stayed: the lock stays too.
+        try {
+            history.clearNow()
+            values.clearNow()
+        } catch (_: java.io.IOException) {
+            return false
+        }
         calc.value = CalcState()
-        settings.update { AppSettings() }
-        vault.disable()
+        if (!settings.reset()) return false
+        // The lock last; when that can't be saved it stays on.
+        try {
+            vault.disable()
+        } catch (_: java.io.IOException) {
+            return false
+        }
         AppLock.markUnlocked()
+        return true
     }
 
     fun onLocked() {

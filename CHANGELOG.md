@@ -4,6 +4,21 @@ What changed in each SumCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.12.1 (2026-12-25)
+
+Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones, made-up sums, and stand-ins for a busy and a lost key and for the fingerprint, without internet and without a crash: updating from 0.12.0 with the app lock on, where history and named values stayed; turning the lock off and on again; a busy key, after which history and values were back; a lost key, where the calculator went on, new sums were saved and the old ones came back when the key worked again; the way back in with a fingerprint when the PIN's key was lost; damaged settings, which 0.12.0 silently replaced by the standard ones and this version says and keeps, with "Try again" and "Start over"; a damaged lock file, where the PIN still worked; and "Forgot PIN?" to the end. **Only in automatic tests:** sums made while the key is busy, a full storage, a lock that can't be turned off or reset because nothing can be saved, and both lock files damaged. **Not tried:** a phone that really lost its keys and a real fingerprint.
+
+### Fixed
+- **Your PIN works again after a phone update that broke its key.** Some phones lose the key behind the PIN when the system is updated, and then refuse the right PIN. SumCtrl now says so, and lets you in with your fingerprint or by resetting the lock with your phone's screen lock. What the app keeps stays.
+- **History, memory and named values after a phone update.** Some phones lose the key that encrypts them when the system is updated. The key is now kept in a way that doesn't depend on the phone's separate security chip; a key that still works moves over by itself.
+- **What can't be opened is kept and comes back** by itself if the key ever works again. The calculator goes on meanwhile. What was encrypted only with a key that is really lost can't be recovered, also not by an app update.
+- **When the phone's secure storage is only busy for a moment,** new sums and values wait in memory and join the saved ones. Before, the saved ones were moved aside and a new history began.
+- **Your history and values are never saved unencrypted any more.** Earlier versions did that when there was no key. The app now says that they aren't saved yet, and keeps trying.
+- **A damaged settings file no longer silently turns your settings back to the standard ones.** SumCtrl now says that it can't read them, with "Try again" and "Start over", and changes nothing meanwhile. Until then what hides something is on and sums aren't kept in History.
+- **A save that can't be put in its place no longer removes the copy that was there.**
+- "Forgot PIN?" only turns the app lock off once everything it deletes is gone from the phone. When something can't be deleted, the lock stays on and SumCtrl says so.
+- Turning the app lock off only counts once that is saved. When it can't be, the lock stays on, your PIN keeps working and SumCtrl says so.
+
 ## v0.12.0 (2026-12-22)
 
 Checked on a phone before release: a hardware keyboard, torque, frequency and statistics results, landscape, the four languages, light, large text, and updating from 0.11 with everything kept.

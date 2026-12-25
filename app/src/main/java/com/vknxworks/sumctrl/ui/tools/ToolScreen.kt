@@ -163,7 +163,8 @@ private fun ColumnScope.StatisticsTool(fmt: NumFmt) {
 private fun ColumnScope.VatTool(fmt: NumFmt) {
     val settings by LocalContext.current.container.settings.settings.collectAsStateWithLifecycle()
     var amount by rememberSaveable { mutableStateOf("") }
-    var rate by rememberSaveable { mutableStateOf(settings.vatRate) }
+    var typed by rememberSaveable { mutableStateOf<String?>(null) }
+    val rate = typed ?: settings.vatRate
     var includes by rememberSaveable { mutableStateOf(false) }
 
     Chips(
@@ -172,8 +173,8 @@ private fun ColumnScope.VatTool(fmt: NumFmt) {
     ) { includes = it }
     NumberInput(stringResource(if (includes) R.string.vat_amount_incl else R.string.vat_amount_excl), amount, { amount = it }, suffix = fmt.currency)
     SectionLabel(stringResource(R.string.vat_rate))
-    Chips(listOf("21", "12", "6", "0").map { it to "$it %" }, rate) { rate = it }
-    NumberInput(stringResource(R.string.vat_rate_custom), rate, { rate = it }, suffix = "%")
+    Chips(listOf("21", "12", "6", "0").map { it to "$it %" }, rate) { typed = it }
+    NumberInput(stringResource(R.string.vat_rate_custom), rate, { typed = it }, suffix = "%")
 
     val a = num(amount)
     val r = num(rate)
@@ -542,8 +543,10 @@ private fun ColumnScope.CurrencyTool(fmt: NumFmt) {
     val c = LocalContext.current.container
     val settings by c.settings.settings.collectAsStateWithLifecycle()
     var amount by rememberSaveable { mutableStateOf("") }
-    // Typed here and saved in the background, so the field never waits for storage.
-    var rate by rememberSaveable { mutableStateOf(settings.fxRate) }
+    // Typed here and saved in the background, so the field never waits for storage. Until then the saved one, which may still
+    // have to be read: only what was typed is ever saved.
+    var typed by rememberSaveable { mutableStateOf<String?>(null) }
+    val rate = typed ?: settings.fxRate
     fun set(t: (com.vknxworks.sumctrl.data.settings.AppSettings) -> com.vknxworks.sumctrl.data.settings.AppSettings) =
         c.appScope.launch { c.settings.update(t) }
 
@@ -555,7 +558,7 @@ private fun ColumnScope.CurrencyTool(fmt: NumFmt) {
         stringResource(R.string.fx_rate, settings.fxFrom, settings.fxTo),
         rate,
         { r ->
-            rate = r
+            typed = r
             set { it.copy(fxRate = r) }
         },
         suffix = settings.fxTo,
@@ -565,9 +568,9 @@ private fun ColumnScope.CurrencyTool(fmt: NumFmt) {
         // The other way round: the rate becomes 1 ÷ rate (10 significant digits).
         val inverse = num(rate)?.let { WorkMath.inverseRate(it) }
             ?.round(java.math.MathContext(10))?.stripTrailingZeros()?.toPlainString()
-        if (inverse != null) rate = inverse
-        val newRate = rate
-        set { it.copy(fxFrom = it.fxTo, fxTo = it.fxFrom, fxRate = newRate) }
+        if (inverse != null) typed = inverse
+        val newRate = typed
+        set { it.copy(fxFrom = it.fxTo, fxTo = it.fxFrom, fxRate = newRate ?: it.fxRate) }
     })
 
     val a = num(amount)

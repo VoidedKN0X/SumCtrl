@@ -52,11 +52,12 @@ fun BackupGroup() {
 
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
-        val text = SettingsBackups.export(SettingsBackups.from(c.settings.settings.value, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString()))
         val app = context.applicationContext
         // In the app's scope, so leaving Settings right after picking the file doesn't cut the file short.
         c.appScope.launch {
             val ok = runCatching {
+                val settings = c.settings.known() ?: error("the settings can't be read")
+                val text = SettingsBackups.export(SettingsBackups.from(settings, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString()))
                 withContext(Dispatchers.IO) {
                     app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: error("no stream")
                 }
@@ -106,8 +107,8 @@ fun BackupGroup() {
                     val app = context.applicationContext
                     // In the app's scope, so leaving Settings straight away doesn't stop the import halfway.
                     c.appScope.launch {
-                        c.settings.update { SettingsBackups.apply(b, it) }
-                        withContext(Dispatchers.Main) { Toast.makeText(app, R.string.backup_restored, Toast.LENGTH_LONG).show() }
+                        val done = c.settings.update { SettingsBackups.apply(b, it) }
+                        withContext(Dispatchers.Main) { Toast.makeText(app, if (done) R.string.backup_restored else R.string.settings_unreadable_failed, Toast.LENGTH_LONG).show() }
                     }
                 }) { Text(stringResource(R.string.backup_restore_confirm)) }
             },
