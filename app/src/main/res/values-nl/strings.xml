@@ -130,6 +130,8 @@
     <string name="csv_export">Exporteren als CSV</string>
     <string name="csv_saved">Geschiedenis bewaard als CSV-bestand</string>
     <string name="csv_failed">Het CSV-bestand kon niet bewaard worden</string>
+    <string name="csv_unreadable">Niet bewaard: je geschiedenis kan nu niet geopend worden</string>
+    <string name="csv_saved_part">Bewaard, maar zonder de vorige geschiedenis, die niet opengaat</string>
     <string name="csv_time">Tijd</string>
     <string name="csv_sum">Som</string>
     <string name="csv_result">Resultaat</string>

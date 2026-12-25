@@ -6,6 +6,7 @@ import com.vknxworks.sumctrl.data.ValuesRepository
 import com.vknxworks.sumctrl.data.calc.CalcState
 import com.vknxworks.sumctrl.data.crypto.DataKeyStore
 import com.vknxworks.sumctrl.data.crypto.KeystoreWrapper
+import com.vknxworks.sumctrl.data.forgetSealed
 import com.vknxworks.sumctrl.data.lock.LockVault
 import com.vknxworks.sumctrl.data.settings.AppSettings
 import com.vknxworks.sumctrl.data.settings.SettingsRepository
@@ -13,6 +14,7 @@ import com.vknxworks.sumctrl.ui.lock.AppLock
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
@@ -74,7 +76,9 @@ class AppContainer(val context: Context) {
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so the history,
      * the memory and named values, the current sum and every setting are deleted and the lock turned off.
      */
-    suspend fun forgetEverything(): Boolean {
+    suspend fun forgetEverything(): Boolean = withContext(NonCancellable) { erase() }
+
+    private suspend fun erase(): Boolean {
         // Something stayed: the lock stays too.
         try {
             history.clearNow()
@@ -84,6 +88,8 @@ class AppContainer(val context: Context) {
         }
         calc.value = CalcState()
         if (!settings.reset()) return false
+        // Their key too: nothing else is encrypted with it.
+        if (!forgetSealed(dataKeys, history::clearNow, values::clearNow)) return false
         // The lock last; when that can't be saved it stays on.
         try {
             vault.disable()

@@ -137,6 +137,8 @@
     <string name="csv_export">Als CSV exportieren</string>
     <string name="csv_saved">Verlauf als CSV-Datei gespeichert</string>
     <string name="csv_failed">CSV-Datei konnte nicht gespeichert werden</string>
+    <string name="csv_unreadable">Nicht gespeichert: Dein Verlauf lässt sich gerade nicht öffnen</string>
+    <string name="csv_saved_part">Gespeichert, aber ohne den früheren, nicht lesbaren Verlauf</string>
     <string name="csv_time">Zeit</string>
     <string name="csv_sum">Rechnung</string>
     <string name="csv_result">Ergebnis</string>

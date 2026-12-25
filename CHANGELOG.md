@@ -4,6 +4,15 @@ What changed in each SumCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.12.2 (2026-12-26)
+
+CHECKED_LINE
+
+### Fixed
+- **Saving your history as a CSV file no longer passes off a part as the whole.** While the history can't be opened, SumCtrl now says so and writes nothing; the empty file that Android already made stays where you put it. When an earlier history was kept aside because it can't be opened, the message says that it isn't in the file.
+- When Android ended SumCtrl while you were choosing the place for that file, the file could end up without your sums. SumCtrl now reads the history first.
+- "Forgot PIN?" also deletes the key your history and named values were encrypted with. It stayed on the phone, although it opened nothing any more.
+
 ## v0.12.1 (2026-12-25)
 
 Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones, made-up sums, and stand-ins for a busy and a lost key and for the fingerprint, without internet and without a crash: updating from 0.12.0 with the app lock on, where history and named values stayed; turning the lock off and on again; a busy key, after which history and values were back; a lost key, where the calculator went on, new sums were saved and the old ones came back when the key worked again; the way back in with a fingerprint when the PIN's key was lost; damaged settings, which 0.12.0 silently replaced by the standard ones and this version says and keeps, with "Try again" and "Start over"; a damaged lock file, where the PIN still worked; and "Forgot PIN?" to the end. **Only in automatic tests:** sums made while the key is busy, a full storage, a lock that can't be turned off or reset because nothing can be saved, and both lock files damaged. **Not tried:** a phone that really lost its keys and a real fingerprint.

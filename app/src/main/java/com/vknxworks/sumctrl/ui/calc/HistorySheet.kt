@@ -86,20 +86,27 @@ fun HistorySheet(fmt: NumFmt, enabled: Boolean, onDismiss: () -> Unit, onPick: (
     // CSV export: the whole history, oldest first, to a file you pick. It's an ordinary file there, not encrypted.
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
-        val list = c.history.entries.value
         val app = context.applicationContext
         // In the app's own scope, not the sheet's: closing the sheet right after picking the file must not cut
         // the file short. The toast uses the application context, so it still shows when the sheet is gone.
         c.appScope.launch {
-            val ok = runCatching {
-                val text = HistoryCsv.write(list, ZoneId.systemDefault(), header)
+            // Read now, not when the button was tapped: Android may have ended SumCtrl behind its file page.
+            val all = c.history.forExport()
+            val ok = all != null && runCatching {
+                val text = HistoryCsv.write(all.sums, ZoneId.systemDefault(), header)
                 withContext(Dispatchers.IO) {
                     app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) }
                         ?: error("no stream")
                 }
             }.isSuccess
             withContext(Dispatchers.Main) {
-                Toast.makeText(app, if (ok) R.string.csv_saved else R.string.csv_failed, Toast.LENGTH_LONG).show()
+                val said = when {
+                    all == null -> R.string.csv_unreadable
+                    !ok -> R.string.csv_failed
+                    all.missing -> R.string.csv_saved_part
+                    else -> R.string.csv_saved
+                }
+                Toast.makeText(app, said, Toast.LENGTH_LONG).show()
             }
         }
     }

@@ -137,6 +137,8 @@
     <string name="csv_export">Exporter en CSV</string>
     <string name="csv_saved">Historique enregistré en fichier CSV</string>
     <string name="csv_failed">Impossible d\'enregistrer le fichier CSV</string>
+    <string name="csv_unreadable">Non enregistré : votre historique ne s\'ouvre pas pour l\'instant</string>
+    <string name="csv_saved_part">Enregistré, mais sans l\'ancien historique, impossible à ouvrir</string>
     <string name="csv_time">Heure</string>
     <string name="csv_sum">Calcul</string>
     <string name="csv_result">Résultat</string>

@@ -7,6 +7,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -37,6 +38,15 @@ class HistoryRepository(dir: File, private val scope: CoroutineScope, keys: Data
 
     init {
         kept.start()
+    }
+
+    /** What an export holds: [sums], and whether an earlier history that can't be opened is [missing] from them. */
+    class Export(val sums: List<HistoryEntry>, val missing: Boolean)
+
+    /** Waits until the history was read. Null when it can't be opened: an export would look like all of it. */
+    suspend fun forExport(): Export? {
+        kept.ready.first { it }
+        return if (kept.unreadable.value) null else Export(_entries.value, kept.aside.value)
     }
 
     fun add(tokens: List<String>, result: String) = change { all ->

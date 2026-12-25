@@ -156,6 +156,8 @@
     <string name="csv_export">Export as CSV</string>
     <string name="csv_saved">History saved as a CSV file</string>
     <string name="csv_failed">Couldn\'t save the CSV file</string>
+    <string name="csv_unreadable">Not saved: your history can\'t be opened right now</string>
+    <string name="csv_saved_part">Saved, but without the earlier history that can\'t be opened</string>
     <string name="csv_time">Time</string>
     <string name="csv_sum">Sum</string>
     <string name="csv_result">Result</string>
