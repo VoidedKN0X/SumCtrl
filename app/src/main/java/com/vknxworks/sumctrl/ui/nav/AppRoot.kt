@@ -46,7 +46,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -83,6 +82,7 @@ fun AppRoot() {
     Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground) {
         MainScaffold()
         if (com.vknxworks.sumctrl.ui.lock.AppLock.request == null) com.vknxworks.sumctrl.ui.components.SettingsNotice(androidx.compose.ui.platform.LocalContext.current.container.settings.safe)
+        com.vknxworks.sumctrl.ui.components.NotSavedNotice(androidx.compose.ui.platform.LocalContext.current.container.settings.notSaved)
     }
 }
 

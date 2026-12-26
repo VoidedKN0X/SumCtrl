@@ -548,7 +548,7 @@ private fun ColumnScope.CurrencyTool(fmt: NumFmt) {
     var typed by rememberSaveable { mutableStateOf<String?>(null) }
     val rate = typed ?: settings.fxRate
     fun set(t: (com.vknxworks.sumctrl.data.settings.AppSettings) -> com.vknxworks.sumctrl.data.settings.AppSettings) =
-        c.appScope.launch { c.settings.update(t) }
+        c.appScope.launch { c.settings.update(transform = t) }
 
     val options = (CURRENCIES + listOf(settings.fxFrom, settings.fxTo)).distinct().map { it to currencyLabel(it) }
     ChoiceInput(stringResource(R.string.fx_from), options, settings.fxFrom) { code -> set { it.copy(fxFrom = code) } }

@@ -4,6 +4,15 @@ What changed in each SumCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.12.3 (2026-12-26)
+
+Not checked on a phone yet.
+
+### Fixed
+- **Turning on fingerprint unlock asks for your app PIN first.** Before, somebody who got hold of the unlocked phone and could add a fingerprint to it could keep a way into SumCtrl.
+- A setting that can't be saved, for example on a full phone, says so. The switch only jumped back.
+- **The PIN page fits a phone on its side**, with the digits next to the dots. The keys no longer lose their background after a wrong PIN, and a long message that goes away doesn't move them. While a PIN is being saved the page says so, and Cancel and Back wait for it.
+
 ## v0.12.2 (2026-12-26)
 
 Checked before this release was published, on a Samsung Galaxy S9, with test copies shrunk like the released ones, without internet and without a crash. By tapping: typing the PIN after updating from 0.12.1, turning the app lock off and on again, and saving the history as a CSV file three times: whole, also when Android had ended SumCtrl behind the file page; with a key that doesn't answer, where SumCtrl said so and the file stayed empty; and with an earlier history kept aside, where the message said that it is missing. After "Forgot PIN?" the history, the named values and their key were gone, and a new sum stayed after a restart. The key that doesn't answer and the lost key were made with test commands. Not seen: a full phone, a phone that really lost its key, a real fingerprint, and the reset with a real screen lock.

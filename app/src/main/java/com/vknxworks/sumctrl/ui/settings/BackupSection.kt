@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import com.vknxworks.sumctrl.BuildConfig
 import com.vknxworks.sumctrl.R
 import com.vknxworks.sumctrl.container
+import com.vknxworks.sumctrl.data.ChosenFile
 import com.vknxworks.sumctrl.data.settings.BackupFormatException
 import com.vknxworks.sumctrl.data.settings.SettingsBackup
 import com.vknxworks.sumctrl.data.settings.SettingsBackups
@@ -62,6 +63,7 @@ fun BackupGroup() {
                     app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: error("no stream")
                 }
             }.isSuccess
+            if (!ok) withContext(Dispatchers.IO) { ChosenFile.deleteIfEmpty(app.contentResolver, uri) }
             withContext(Dispatchers.Main) {
                 Toast.makeText(app, if (ok) R.string.backup_saved else R.string.backup_save_failed, Toast.LENGTH_LONG).show()
             }
@@ -107,8 +109,8 @@ fun BackupGroup() {
                     val app = context.applicationContext
                     // In the app's scope, so leaving Settings straight away doesn't stop the import halfway.
                     c.appScope.launch {
-                        val done = c.settings.update { SettingsBackups.apply(b, it) }
-                        withContext(Dispatchers.Main) { Toast.makeText(app, if (done) R.string.backup_restored else R.string.settings_unreadable_failed, Toast.LENGTH_LONG).show() }
+                        val done = c.settings.update(quiet = true) { SettingsBackups.apply(b, it) }
+                        withContext(Dispatchers.Main) { Toast.makeText(app, if (done) R.string.backup_restored else if (c.settings.safe.unreadable.value) R.string.settings_unreadable_failed else R.string.setting_not_saved, Toast.LENGTH_LONG).show() }
                     }
                 }) { Text(stringResource(R.string.backup_restore_confirm)) }
             },

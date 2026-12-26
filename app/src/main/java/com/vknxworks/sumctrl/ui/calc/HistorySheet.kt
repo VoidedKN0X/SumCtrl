@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vknxworks.sumctrl.R
 import com.vknxworks.sumctrl.container
+import com.vknxworks.sumctrl.data.ChosenFile
 import com.vknxworks.sumctrl.data.HistoryEntry
 import com.vknxworks.sumctrl.data.NumFmt
 import com.vknxworks.sumctrl.ui.components.ConfirmDialog
@@ -99,6 +100,7 @@ fun HistorySheet(fmt: NumFmt, enabled: Boolean, onDismiss: () -> Unit, onPick: (
                         ?: error("no stream")
                 }
             }.isSuccess
+            if (!ok) withContext(Dispatchers.IO) { ChosenFile.deleteIfEmpty(app.contentResolver, uri) }
             withContext(Dispatchers.Main) {
                 val said = when {
                     all == null -> R.string.csv_unreadable
