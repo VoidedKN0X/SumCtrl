@@ -6,7 +6,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.12.2 (2026-12-26)
 
-CHECKED_LINE
+Checked before this release was published, on a Samsung Galaxy S9, with test copies shrunk like the released ones, without internet and without a crash. By tapping: typing the PIN after updating from 0.12.1, turning the app lock off and on again, and saving the history as a CSV file three times: whole, also when Android had ended SumCtrl behind the file page; with a key that doesn't answer, where SumCtrl said so and the file stayed empty; and with an earlier history kept aside, where the message said that it is missing. After "Forgot PIN?" the history, the named values and their key were gone, and a new sum stayed after a restart. The key that doesn't answer and the lost key were made with test commands. Not seen: a full phone, a phone that really lost its key, a real fingerprint, and the reset with a real screen lock.
 
 ### Fixed
 - **Saving your history as a CSV file no longer passes off a part as the whole.** While the history can't be opened, SumCtrl now says so and writes nothing; the empty file that Android already made stays where you put it. When an earlier history was kept aside because it can't be opened, the message says that it isn't in the file.
