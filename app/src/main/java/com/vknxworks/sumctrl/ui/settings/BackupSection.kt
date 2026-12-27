@@ -60,7 +60,7 @@ fun BackupGroup() {
                 val settings = c.settings.known() ?: error("the settings can't be read")
                 val text = SettingsBackups.export(SettingsBackups.from(settings, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString()))
                 withContext(Dispatchers.IO) {
-                    app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: error("no stream")
+                    ChosenFile.write(app.contentResolver, uri) { it.write(text.toByteArray(Charsets.UTF_8)) }
                 }
             }.isSuccess
             if (!ok) withContext(Dispatchers.IO) { ChosenFile.deleteIfEmpty(app.contentResolver, uri) }

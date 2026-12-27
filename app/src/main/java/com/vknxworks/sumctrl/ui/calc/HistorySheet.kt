@@ -96,8 +96,7 @@ fun HistorySheet(fmt: NumFmt, enabled: Boolean, onDismiss: () -> Unit, onPick: (
             val ok = all != null && runCatching {
                 val text = HistoryCsv.write(all.sums, ZoneId.systemDefault(), header)
                 withContext(Dispatchers.IO) {
-                    app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) }
-                        ?: error("no stream")
+                    ChosenFile.write(app.contentResolver, uri) { it.write(text.toByteArray(Charsets.UTF_8)) }
                 }
             }.isSuccess
             if (!ok) withContext(Dispatchers.IO) { ChosenFile.deleteIfEmpty(app.contentResolver, uri) }
