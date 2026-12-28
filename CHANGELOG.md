@@ -6,7 +6,13 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.12.3 (2026-12-29)
 
-Not checked on a phone yet.
+Checked before this release was published, with test builds shrunk like the released one, without a crash of SumCtrl.
+
+On a Samsung Galaxy S9: the update from 0.12.2 with the app lock on, where the PIN and the calculator were kept, also after a restart; a wrong PIN, the PIN page on its side, Cancel and Back while the lock is saved, and the lock off and on again. The settings file and the history as CSV, also while Android ended SumCtrl behind its file page: written whole, the history also over an older, longer file. When a made-up storage app refused, SumCtrl said so, no file was left, and an earlier file stayed as it was.
+
+On an Android emulator, partly with a test build that has a stand-in for the finger: turning on the fingerprint, only after the PIN; a setting that couldn't be saved; the pages in English, German, French and Dutch, light and dark, also with the largest text; settings that can't be read, with "Try again" and "Start over"; long questions in German with the largest text and the phone on its side, readable to the last word; and a note typed into a question, still there after turning the phone.
+
+**Not tried:** a real fingerprint, and a phone that is really full.
 
 ### Fixed
 - **Turning on fingerprint unlock asks for your app PIN first.** Before, somebody who got hold of the unlocked phone and could add a fingerprint to it could keep a way into SumCtrl.
