@@ -4,7 +4,7 @@ What changed in each SumCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
-## v0.12.3 (2026-12-27)
+## v0.12.3 (2026-12-28)
 
 Not checked on a phone yet.
 
@@ -14,7 +14,7 @@ Not checked on a phone yet.
 - **The PIN page fits a phone on its side**, with the digits next to the dots. The keys no longer lose their background after a wrong PIN, and a long message that goes away doesn't move them. While a PIN is being saved the page says so, and Cancel and Back wait for it.
 - A long name of a setting isn't cut off after two lines any more with large text.
 - An export that fails halfway no longer leaves half a file behind.
-- A question whose words don't fit on the screen, with large text or the phone on its side, scrolls. The end of it was cut off.
+- A question whose words don't fit on the screen, with large text or the phone on its side, scrolls. The end of it was cut off. A long title above it leaves room for the words.
 
 ## v0.12.2 (2026-12-26)
 
