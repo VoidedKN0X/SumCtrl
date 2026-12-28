@@ -690,6 +690,7 @@ private fun PinLockScreen() {
                 Text(
                     stringResource(R.string.lock_forgot_body) +
                         (if (screenLock) " " + stringResource(R.string.lock_forgot_screen_lock) else ""),
+                    Modifier.verticalScroll(rememberScrollState()),
                 )
             },
             confirmButton = {
