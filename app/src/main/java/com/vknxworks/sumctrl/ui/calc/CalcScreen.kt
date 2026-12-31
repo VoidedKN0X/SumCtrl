@@ -404,8 +404,10 @@ private fun Display(
                 style = CtrlType.Readout.copy(fontSize = size, lineHeight = size * 1.15f),
                 color = if (main.isEmpty()) CtrlColors.Inactive else CtrlColors.Text,
                 textAlign = TextAlign.End,
-                maxLines = if (compact) 2 else 4,
+                // A result stays on one line: its last digit on a line of its own could be missed.
+                maxLines = if (state.evaluated) 1 else if (compact) 2 else 4,
                 overflow = TextOverflow.Ellipsis,
+                autoSize = if (state.evaluated) androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 13.sp, maxFontSize = size, stepSize = 1.sp) else null,
                 onTextLayout = { layout = it },
                 modifier = Modifier
                     .graphicsLayer { rotationZ = flip }

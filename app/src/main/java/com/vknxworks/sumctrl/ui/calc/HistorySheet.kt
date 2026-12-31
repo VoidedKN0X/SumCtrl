@@ -200,7 +200,7 @@ private fun HistoryRow(e: HistoryEntry, fmt: NumFmt, onPick: () -> Unit, onNote:
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(result, style = CtrlType.Readout.copy(fontSize = 26.sp, lineHeight = 32.sp), color = CtrlColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(result, style = CtrlType.Readout.copy(fontSize = 26.sp, lineHeight = 32.sp), color = CtrlColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 13.sp, maxFontSize = 26.sp, stepSize = 1.sp))
             if (!e.note.isNullOrBlank()) {
                 Text(e.note, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.AccentText, textAlign = TextAlign.End, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }

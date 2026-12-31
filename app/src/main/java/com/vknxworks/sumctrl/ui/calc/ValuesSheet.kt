@@ -111,6 +111,7 @@ fun ValuesSheet(fmt: NumFmt, current: BigDecimal?, onDismiss: () -> Unit, onPick
                                 color = CtrlColors.Text,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
+                                autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 13.sp, maxFontSize = 22.sp, stepSize = 1.sp),
                             )
                         }
                         CtrlSquareButton(Icons.Outlined.Close, stringResource(R.string.values_remove), onClick = { c.values.remove(v.name) }, size = 40.dp, tint = CtrlColors.Muted)
