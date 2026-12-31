@@ -14,6 +14,7 @@ Not checked on a phone yet.
 - In the tools, a field low on the page no longer ends up behind the keyboard.
 - With the phone on its side and the keyboard open, a question with a field to type in shows the field, and its buttons can be scrolled to.
 - With large text, the result in the calculator stays readable while the scientific keys are open. It was cut off at the bottom. A long result also stays on one line, in smaller digits, instead of putting its last digit on a line of its own.
+- **The programmer's calculator works with the phone on its side.** Since 0.3.0 the digits and "=" were below the edge of the screen there and couldn't be reached. The keys now stand next to the values. Long binary values are shown whole and no longer push the keys away; what doesn't fit above them scrolls.
 - With large text and the phone on its side, the INV keys show "sin⁻¹", "cos⁻¹" and "tan⁻¹" whole instead of "si…".
 - With large text, the results in the tools stand under their names, and the names are no longer broken up into single letters.
 - Loan table: "Principal" is no longer cut off above its column, and large amounts keep their distance. Where the five columns don't fit next to each other, each month names its amounts itself.
