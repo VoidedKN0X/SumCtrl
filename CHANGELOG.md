@@ -9,7 +9,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 Not checked on a phone yet.
 
 ### Fixed
-- A whole number of 13 to 15 digits is shown in full, in the calculator, the history, the converter and the tools: 123456789 × 987654 gives 121932591483006. Its last digits were shown as zeros before, and going on from the result used the zeros too.
+- **Long whole numbers are shown in full.** 123456789 × 987654 gives 121932591483006; every version since 0.1.0 showed 121932591483000. In the calculator this was so for results of 13 to 15 digits, in the converter and the currency tool from 11 digits. Going on from such a result, or copying it, used the zeros too. If you worked with numbers that long, please check those sums again. The history and its CSV file had kept the exact result of each sum, and the history shows it now. Numbers of 16 digits and more are still rounded and shown as 1.5E20.
 - In the tools, a field low on the page no longer ends up behind the keyboard.
 - With the phone on its side and the keyboard open, a question with a field to type in shows the field, and its buttons can be scrolled to.
 - With large text, the result in the calculator stays readable while the scientific keys are open. It was cut off at the bottom.
