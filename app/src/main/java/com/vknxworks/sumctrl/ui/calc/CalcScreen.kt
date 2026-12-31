@@ -706,7 +706,7 @@ private fun KeyButton(key: Key, small: Boolean, modifier: Modifier) {
             key.label,
             style = if (small) CtrlType.Key.copy(fontSize = 17.sp, lineHeight = 20.sp) else CtrlType.Key,
             color = fg,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = (if (small) CtrlType.Key.copy(fontSize = 17.sp, lineHeight = 20.sp) else CtrlType.Key).fontSize * 0.6f, maxFontSize = (if (small) CtrlType.Key.copy(fontSize = 17.sp, lineHeight = 20.sp) else CtrlType.Key).fontSize, stepSize = 1.sp),
+            maxLines = 1, overflow = TextOverflow.Ellipsis, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = (if (small) CtrlType.Key.copy(fontSize = 17.sp, lineHeight = 20.sp) else CtrlType.Key).fontSize * (if (small) 0.35f else 0.6f), maxFontSize = (if (small) CtrlType.Key.copy(fontSize = 17.sp, lineHeight = 20.sp) else CtrlType.Key).fontSize, stepSize = 1.sp),
         )
     }
 }
