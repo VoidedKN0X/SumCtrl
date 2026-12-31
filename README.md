@@ -22,7 +22,7 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 ## Features
 
 - **Works fully offline.** SumCtrl doesn't have the internet permission and never goes online. Everything stays on your phone
-- **Exact decimal maths:** 0.1 + 0.2 is 0.3, and money sums never pick up rounding noise. Results show 12 significant digits, with scientific notation for very big or very small numbers
+- **Exact decimal maths:** 0.1 + 0.2 is 0.3, and money sums never pick up rounding noise. Results show 12 significant digits, and whole numbers of up to 15 digits in full, with scientific notation for very big or very small numbers
 - **Live result** under your sum while you type, proper order of operations, brackets that close themselves at the end, and multiplication without a sign (`2π`, `3(4+1)`)
 - **Shop-style percentages:** `200 + 21%` is 242, `200 − 10%` is 180, `50%` is 0.5
 - **Scientific keys** (folded away until you need them): sin, cos, tan and their inverses in degrees or radians, ln, log, eˣ, 10ˣ, √, x², x³, xʸ, factorial, π, e and Ans

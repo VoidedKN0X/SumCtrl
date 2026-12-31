@@ -44,6 +44,9 @@ object Engine {
 
     private val MC = MathContext.DECIMAL128
 
+    /** Up to this many digits before the decimal point a number is written out; above that it's shown as 1.5E20. */
+    private const val WRITTEN_OUT = 15
+
     /** Largest decimal exponent a result may have before it counts as too big. */
     private const val MAX_EXP = 9_999
 
@@ -358,10 +361,17 @@ object Engine {
         return v
     }
 
-    /** Rounds a result the way it's shown and reused: 12 significant digits, no trailing zeros. */
-    fun rounded(v: BigDecimal): BigDecimal {
+    /** Rounds a result the way it's shown and reused: see [rounded] with 12 digits. */
+    fun rounded(v: BigDecimal): BigDecimal = rounded(v, 12)
+
+    /**
+     * [digits] significant digits, no trailing zeros. But never a digit before the decimal point turned into a 0
+     * as long as the number is written out (up to 15 digits): 121932591483006 isn't 121932591483000.
+     */
+    fun rounded(v: BigDecimal, digits: Int): BigDecimal {
         if (v.signum() == 0) return BigDecimal.ZERO
-        return v.round(MathContext(12, RoundingMode.HALF_EVEN)).stripTrailingZeros()
+        val before = v.precision() - v.scale()
+        return v.round(MathContext(if (before in digits..WRITTEN_OUT) before else digits, RoundingMode.HALF_EVEN)).stripTrailingZeros()
     }
 
     /**

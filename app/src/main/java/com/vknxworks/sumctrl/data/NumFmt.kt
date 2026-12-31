@@ -19,7 +19,7 @@ class NumFmt(val decimal: Char, val group: Char?, currencyCode: String) {
     /** The currency symbol for money amounts in the work tools, e.g. "€". */
     val currency: String = runCatching { Currency.getInstance(currencyCode).getSymbol(Locale.getDefault()) }.getOrDefault(currencyCode)
 
-    /** A calculator result: 12 significant digits, scientific notation when very big or very small. */
+    /** A calculator result: 12 significant digits (whole numbers up to 15 in full), scientific notation when very big or very small. */
     fun result(v: BigDecimal): String {
         val r = Engine.rounded(v)
         if (r.signum() == 0) return "0"
@@ -28,10 +28,10 @@ class NumFmt(val decimal: Char, val group: Char?, currencyCode: String) {
         return grouped(r.toPlainString())
     }
 
-    /** A converted value: up to [significant] significant digits, no trailing zeros. */
+    /** A converted value: up to [significant] significant digits (whole numbers up to 15 in full), no trailing zeros. */
     fun number(v: BigDecimal, significant: Int = 10): String {
         if (v.signum() == 0) return "0"
-        val r = v.round(MathContext(significant, RoundingMode.HALF_EVEN)).stripTrailingZeros()
+        val r = Engine.rounded(v, significant)
         val exp = r.precision() - r.scale() - 1
         if (exp >= 15 || exp < -9) return scientific(r, exp)
         return grouped(r.toPlainString())
