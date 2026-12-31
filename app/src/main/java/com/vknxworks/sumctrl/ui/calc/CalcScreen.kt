@@ -1,6 +1,8 @@
 package com.vknxworks.sumctrl.ui.calc
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -359,6 +361,7 @@ private fun Display(
         else -> null
     }
     val copiedLabel = stringResource(R.string.copy_result)
+    val haptic = LocalHapticFeedback.current
     val readout = @Composable { readoutModifier: Modifier ->
         Column(
             readoutModifier
@@ -412,8 +415,10 @@ private fun Display(
                 modifier = Modifier
                     .graphicsLayer { rotationZ = flip }
                     .semantics { contentDescription = main.ifEmpty { "0" } }
-                    .pointerInput(line, state.evaluated, state.tokens.size) {
-                        detectTapGestures(onTap = { pos ->
+                    .pointerInput(line, state.evaluated, state.tokens.size, copyText) {
+                        // The tap is taken here, so the long press of the display around it never comes to the digits.
+                        val copyIt: ((Offset) -> Unit)? = copyText?.let { t -> { _ -> haptic.performHapticFeedback(HapticFeedbackType.LongPress); onCopy(t) } }
+                        detectTapGestures(onLongPress = copyIt, onTap = { pos ->
                             val l = layout
                             when {
                                 main.isEmpty() -> Unit
