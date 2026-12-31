@@ -9,8 +9,12 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 Not checked on a phone yet.
 
 ### Fixed
+- A whole number of 13 to 15 digits is shown in full, in the calculator, the history, the converter and the tools: 123456789 × 987654 gives 121932591483006. Its last digits were shown as zeros before, and going on from the result used the zeros too.
 - In the tools, a field low on the page no longer ends up behind the keyboard.
 - With the phone on its side and the keyboard open, a question with a field to type in shows the field, and its buttons can be scrolled to.
+- With large text, the result in the calculator stays readable while the scientific keys are open. It was cut off at the bottom.
+- With large text, the results in the tools stand under their names, and the names are no longer broken up into single letters.
+- Loan table: "Principal" is no longer cut off above its column, and large amounts keep their distance. Where the five columns don't fit next to each other, each month names its amounts itself.
 - With large text, a setting's choice stands under its name, and more of names and explanations is shown before it's cut off. A question's buttons that don't fit beside each other go below each other.
 
 ## v0.12.3 (2026-12-29)
