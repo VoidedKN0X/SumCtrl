@@ -14,6 +14,7 @@ Not checked on a phone yet.
 - In the tools, a field low on the page no longer ends up behind the keyboard.
 - With the phone on its side and the keyboard open, a question with a field to type in shows the field, and its buttons can be scrolled to.
 - With large text, the result in the calculator stays readable while the scientific keys are open. It was cut off at the bottom. A long result also stays on one line, in smaller digits, instead of putting its last digit on a line of its own.
+- With large text and the phone on its side, the INV keys show "sin⁻¹", "cos⁻¹" and "tan⁻¹" whole instead of "si…".
 - With large text, the results in the tools stand under their names, and the names are no longer broken up into single letters.
 - Loan table: "Principal" is no longer cut off above its column, and large amounts keep their distance. Where the five columns don't fit next to each other, each month names its amounts itself.
 - With large text, a setting's choice stands under its name, and more of names and explanations is shown before it's cut off. A question's buttons that don't fit beside each other go below each other.
