@@ -6,7 +6,13 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.12.4 (2026-12-31)
 
-Not checked on a phone yet.
+Checked before this release was published, with test builds shrunk like the released one, without a crash of SumCtrl.
+
+**On a Samsung Galaxy S9:** the update from 0.12.3 with the app lock on, where the PIN was kept, also after a restart; a wrong PIN, the PIN page on its side, also in German and Dutch with larger text, and Cancel and Back while the lock is saved. Long results: shown whole, gone on from, copied and pasted, in the history, in the converter, the currency tool and the statistics. Every key of the programmer's calculator, upright and on its side. A name and a note typed into a question on its side, saved, and still there after a new start, like the choices in the settings. The settings file and the history as CSV.
+
+**On an Android emulator:** the pages, tools and sheets in German and French with the largest text, upright and on its side, and the fields low on a page with the keyboard open.
+
+**Not tried:** a real fingerprint, and a phone that is really full.
 
 ### Fixed
 - **Long whole numbers are shown in full.** 123456789 × 987654 gives 121932591483006; every version since 0.1.0 showed 121932591483000. In the calculator this was so for results of 13 to 15 digits, in the converter and the currency tool from 11 digits. Going on from such a result, or copying it, used the zeros too. If you worked with numbers that long, please check those sums again. The history and its CSV file had kept the exact result of each sum, and the history shows it now. Numbers of 16 digits and more are still rounded and shown as 1.5E20.
@@ -14,7 +20,7 @@ Not checked on a phone yet.
 - In the tools, a field low on the page no longer ends up behind the keyboard.
 - With the phone on its side and the keyboard open, a question with a field to type in shows the field, and its buttons can be scrolled to.
 - With large text, the result in the calculator stays readable while the scientific keys are open. It was cut off at the bottom. A long result also stays on one line, in smaller digits, instead of putting its last digit on a line of its own.
-- **The programmer's calculator works with the phone on its side.** Since 0.3.0 the digits and "=" were below the edge of the screen there and couldn't be reached. The keys now stand next to the values. Long binary values are shown whole and no longer push the keys away; what doesn't fit above them scrolls.
+- **The programmer's calculator works with the phone on its side.** Since 0.3.0 the digits and "=" were below the edge of the screen there and couldn't be reached. The keys now stand next to the values. With large text, long binary values are shown whole instead of ending in "…"; what doesn't fit above the keys scrolls.
 - With large text and the phone on its side, the INV keys show "sin⁻¹", "cos⁻¹" and "tan⁻¹" whole instead of "si…".
 - With large text, the results in the tools stand under their names, and the names are no longer broken up into single letters.
 - Loan table: "Principal" is no longer cut off above its column, and large amounts keep their distance. Where the five columns don't fit next to each other, each month names its amounts itself.
