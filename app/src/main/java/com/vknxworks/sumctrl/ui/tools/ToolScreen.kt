@@ -41,6 +41,7 @@ import com.vknxworks.sumctrl.container
 import com.vknxworks.sumctrl.data.NumFmt
 import com.vknxworks.sumctrl.data.tools.NumberList
 import com.vknxworks.sumctrl.data.tools.WorkMath
+import com.vknxworks.sumctrl.ui.components.largeText
 import com.vknxworks.sumctrl.ui.components.CtrlTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.res.pluralStringResource
@@ -496,7 +497,8 @@ private fun ColumnScope.LoanTool(fmt: NumFmt) {
             SectionLabel(stringResource(R.string.loan_table))
             val shown = if (showAll) loan.rows else loan.rows.take(LOAN_ROWS_FIRST)
             CtrlCard(Modifier.fillMaxWidth(), padding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
-                LoanLine(
+                // Five columns don't fit with large text: each month then names its amounts itself.
+                if (!largeText()) LoanLine(
                     stringResource(R.string.loan_col_month),
                     stringResource(R.string.loan_col_payment),
                     stringResource(R.string.loan_col_interest),
@@ -528,6 +530,19 @@ private const val LOAN_ROWS_FIRST = 24
 private fun LoanLine(month: String, payment: String, interest: String, principal: String, balance: String, header: Boolean = false) {
     val style = if (header) CtrlType.Label else CtrlType.Data
     val color = if (header) CtrlColors.Muted else CtrlColors.Text
+    if (largeText()) {
+        val names = listOf(R.string.loan_col_payment, R.string.loan_col_interest, R.string.loan_col_principal, R.string.loan_col_balance)
+        Column(Modifier.fillMaxWidth().topDivider().padding(horizontal = 16.dp, vertical = 10.dp)) {
+            Text(month, style = CtrlType.LabelStrong, color = CtrlColors.AccentText)
+            listOf(payment, interest, principal, balance).forEachIndexed { i, v ->
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(stringResource(names[i]), style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted)
+                    Text(v, style = style, color = color)
+                }
+            }
+        }
+        return
+    }
     Row(Modifier.fillMaxWidth().topDivider().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(month, style = style, color = color, modifier = Modifier.weight(0.5f))
         listOf(payment, interest, principal, balance).forEach {
@@ -620,16 +635,29 @@ private fun Results(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 private fun ResultRow(label: String, value: String, emphasis: Boolean = false) {
-    Row(
-        Modifier.fillMaxWidth().topDivider().padding(horizontal = 16.dp, vertical = if (emphasis) 16.dp else 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(label, style = MaterialTheme.typography.bodyMedium, color = if (emphasis) CtrlColors.Text else CtrlColors.Muted, modifier = Modifier.weight(1f))
+    val name = @Composable { modifier: Modifier ->
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = if (emphasis) CtrlColors.Text else CtrlColors.Muted, modifier = modifier)
+    }
+    val result = @Composable { modifier: Modifier ->
         Text(
             value,
             style = if (emphasis) CtrlType.Readout.copy(fontSize = MaterialTheme.typography.headlineSmall.fontSize) else CtrlType.Data.copy(fontSize = MaterialTheme.typography.bodyLarge.fontSize),
             color = if (emphasis) CtrlColors.AccentText else CtrlColors.Text,
             textAlign = TextAlign.End,
+            modifier = modifier,
         )
+    }
+    val around = Modifier.fillMaxWidth().topDivider().padding(horizontal = 16.dp, vertical = if (emphasis) 16.dp else 12.dp)
+    // With large text a long result left the name so little room that it stood there letter by letter.
+    if (largeText()) {
+        Column(around) {
+            name(Modifier)
+            result(Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(around, verticalAlignment = Alignment.CenterVertically) {
+            name(Modifier.weight(1f))
+            result(Modifier)
+        }
     }
 }

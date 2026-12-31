@@ -21,6 +21,8 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -366,6 +368,8 @@ private fun Display(
                     onLongClick = copyText?.let { t -> { onCopy(t) } },
                     onLongClickLabel = copiedLabel,
                 )
+                // What doesn't fit in the height: the end of the sum and its result are in sight, the start is scrolled to.
+                .then(if (compact) Modifier else Modifier.verticalScroll(rememberScrollState(), reverseScrolling = true))
                 .padding(vertical = if (compact) 0.dp else 8.dp),
             verticalArrangement = Arrangement.Bottom,
             horizontalAlignment = Alignment.End,
@@ -493,7 +497,10 @@ private fun Display(
         return
     }
     Column(modifier.padding(horizontal = Gutter), verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.End) {
-        readout(Modifier.weight(1f).fillMaxWidth())
+        // The scientific keys leave less height: very large text would put the result behind them.
+        val density = LocalDensity.current
+        val shown = if (scientific) Density(density.density, density.fontScale.coerceAtMost(1.3f)) else density
+        CompositionLocalProvider(LocalDensity provides shown) { readout(Modifier.weight(1f).fillMaxWidth()) }
         // DEG/RAD, the scientific keys and backspace.
         Row(
             Modifier.fillMaxWidth().padding(vertical = 8.dp),
