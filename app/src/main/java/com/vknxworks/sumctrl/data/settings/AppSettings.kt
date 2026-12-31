@@ -111,15 +111,6 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
      */
     val loaded: StateFlow<Boolean> = read
 
-    init {
-        scope.launch {
-            prefs.map { it.toSettings() }.collect { s ->
-                current.value = s
-                read.value = true
-            }
-        }
-    }
-
     private fun Preferences.toSettings() = AppSettings(
         degrees = this[K.degrees] ?: true,
         scientific = this[K.scientific] ?: false,
@@ -149,6 +140,15 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
 
     /** A change that couldn't be saved although the settings can be read: the app says so ([com.vknxworks.sumctrl.ui.components.NotSavedNotice]). */
     val notSaved: SharedFlow<Unit> = _notSaved
+
+    init {
+        scope.launch {
+            prefs.map { it.toSettings() }.collect { s ->
+                current.value = s
+                read.value = true
+            }
+        }
+    }
 
     /** Saves a change. False, with nothing changed, when that isn't possible (settings that can't be read, a full storage). */
     suspend fun update(quiet: Boolean = false, transform: (AppSettings) -> AppSettings): Boolean {
