@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -35,6 +36,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -83,37 +85,27 @@ fun ProgrammerTool() {
     val value = state.preview()
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(stringResource(R.string.tool_programmer))
-        Column(
-            Modifier.fillMaxSize().navigationBarsPadding().padding(start = Gutter, end = Gutter, bottom = 16.dp),
-        ) {
-            // The line as typed, and the error if "=" failed.
-            Column(
-                Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.Bottom,
-                horizontalAlignment = Alignment.End,
-            ) {
-                val line = render(state.tokens)
+        // The line as typed, the error if "=" failed, and under them the value in every base.
+        val display = @Composable {
+            val line = render(state.tokens)
+            Text(
+                if (state.evaluated) "$line =" else line.ifEmpty { "0" },
+                style = CtrlType.Readout.copy(fontSize = 26.sp, lineHeight = 32.sp),
+                color = if (state.evaluated || line.isEmpty()) CtrlColors.Muted else CtrlColors.Text,
+                textAlign = TextAlign.End,
+            )
+            state.error?.let { e ->
                 Text(
-                    if (state.evaluated) "$line =" else line.ifEmpty { "0" },
-                    style = CtrlType.Readout.copy(fontSize = 26.sp, lineHeight = 32.sp),
-                    color = if (state.evaluated || line.isEmpty()) CtrlColors.Muted else CtrlColors.Text,
-                    textAlign = TextAlign.End,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
+                    stringResource(
+                        when (e) {
+                            ProgError.SYNTAX -> R.string.err_syntax
+                            ProgError.DIV_ZERO -> R.string.err_div_zero
+                            ProgError.SHIFT -> R.string.prog_err_shift
+                        },
+                    ),
+                    style = CtrlType.Data,
+                    color = CtrlColors.Error,
                 )
-                state.error?.let { e ->
-                    Text(
-                        stringResource(
-                            when (e) {
-                                ProgError.SYNTAX -> R.string.err_syntax
-                                ProgError.DIV_ZERO -> R.string.err_div_zero
-                                ProgError.SHIFT -> R.string.prog_err_shift
-                            },
-                        ),
-                        style = CtrlType.Data,
-                        color = CtrlColors.Error,
-                    )
-                }
             }
             // The value in every base; the one you type in is highlighted.
             Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
@@ -138,16 +130,46 @@ fun ProgrammerTool() {
                             style = CtrlType.Data.copy(fontSize = if (r == Radix.BIN) 13.sp else 17.sp),
                             color = if (on) CtrlColors.Text else CtrlColors.Muted,
                             textAlign = TextAlign.End,
-                            maxLines = 3, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
                         )
                     }
                 }
             }
-            ProgKeys(state.radix, ::press)
+        }
+        BoxWithConstraints(Modifier.fillMaxSize().navigationBarsPadding().padding(start = Gutter, end = Gutter, bottom = 16.dp)) {
+            val low = maxHeight < KeysHeight + 90.dp
+            when {
+                // On its side the keys stand next to the values. Under them there was no room for the digits.
+                low && maxWidth >= 480.dp -> {
+                    val key = ((maxHeight - KeyGap * (KEY_ROWS - 1)) / KEY_ROWS).coerceIn(32.dp, KeyHeight)
+                    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                        Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.End) { display() }
+                        Column(Modifier.weight(1.1f).fillMaxHeight().verticalScroll(rememberScrollState())) { ProgKeys(state.radix, key, ::press) }
+                    }
+                }
+                // A low and narrow window, such as half of a split screen: all of it scrolls.
+                low -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.End) {
+                    display()
+                    ProgKeys(state.radix, KeyHeight, ::press)
+                }
+                // Long values scroll above the keys and never push them off the screen.
+                else -> Column(Modifier.fillMaxSize()) {
+                    Column(
+                        Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.Bottom,
+                        horizontalAlignment = Alignment.End,
+                    ) { display() }
+                    ProgKeys(state.radix, KeyHeight, ::press)
+                }
+            }
         }
     }
 }
+
+private const val KEY_ROWS = 6
+private val KeyHeight = 50.dp
+private val KeyGap = 6.dp
+private val KeysHeight = KeyHeight * KEY_ROWS + KeyGap * (KEY_ROWS - 1)
 
 /** The line: numbers as typed, operators spaced. */
 private fun render(tokens: List<String>): String = buildString {
@@ -166,7 +188,7 @@ private fun render(tokens: List<String>): String = buildString {
 private class PKey(val label: String, val weight: Float = 1f, val enabled: Boolean = true, val accent: Boolean = false, val description: String? = null, val onClick: () -> Unit)
 
 @Composable
-private fun ProgKeys(radix: Radix, press: ((ProgState) -> ProgState) -> Unit) {
+private fun ProgKeys(radix: Radix, keyHeight: Dp, press: ((ProgState) -> ProgState) -> Unit) {
     fun digit(d: Char) = PKey(d.toString(), enabled = Programmer.digitAllowed(d, radix)) { press { it.digit(d) } }
     fun op(o: String) = PKey(o) { press { it.operator(o) } }
     val backspace = stringResource(R.string.key_backspace)
@@ -178,9 +200,9 @@ private fun ProgKeys(radix: Radix, press: ((ProgState) -> ProgState) -> Unit) {
         listOf(digit('1'), digit('2'), digit('3'), PKey("⌫", description = backspace) { press { it.backspace() } }, op(Programmer.MINUS)),
         listOf(digit('0'), PKey("=", weight = 3f, accent = true) { press { it.finish() } }, op(Programmer.PLUS)),
     )
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KeyGap)) {
         rows.forEach { row ->
-            Row(Modifier.fillMaxWidth().height(50.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.fillMaxWidth().height(keyHeight), horizontalArrangement = Arrangement.spacedBy(KeyGap)) {
                 row.forEach { k ->
                     val shape = RoundedCornerShape(14.dp)
                     Box(
