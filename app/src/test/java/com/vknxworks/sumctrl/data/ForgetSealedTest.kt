@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -71,14 +72,23 @@ class ForgetSealedTest {
             val keys = DataKeyStore(d, Hardware())
             val history = HistoryRepository(d, scope, keys)
             history.add(listOf("1"), "1")
+            // It waits for the first read, and can otherwise come in after the ones below.
+            history.entries.first { it.isNotEmpty() }
             val adding = Thread { repeat(20) { n -> history.add(listOf("$n"), "$n"); Thread.yield() } }.apply { start() }
             assertTrue(forgetSealed(keys, history::clearNow))
             adding.join()
             history.add(listOf("9"), "999")
             until { File(d, "history.json").exists() }
-            withTimeout(10_000) {
-                while (HistoryRepository(d, scope, DataKeyStore(d, Hardware())).forExport()?.sums?.firstOrNull()?.result != "999") delay(5)
+            var found: List<String>? = null
+            val open = withTimeoutOrNull(10_000) {
+                while (true) {
+                    found = HistoryRepository(d, scope, DataKeyStore(d, Hardware())).forExport()?.sums?.map { it.result }
+                    if (found?.firstOrNull() == "999") break
+                    delay(5)
+                }
+                true
             }
+            assertTrue("round $round: $found", open == true)
         }
     }
 

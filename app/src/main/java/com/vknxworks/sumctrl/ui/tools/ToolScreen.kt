@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
@@ -18,22 +19,33 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Event
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vknxworks.sumctrl.R
@@ -41,38 +53,29 @@ import com.vknxworks.sumctrl.container
 import com.vknxworks.sumctrl.data.NumFmt
 import com.vknxworks.sumctrl.data.tools.NumberList
 import com.vknxworks.sumctrl.data.tools.WorkMath
-import com.vknxworks.sumctrl.ui.components.largeText
-import com.vknxworks.sumctrl.ui.components.CtrlTextField
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.res.pluralStringResource
 import com.vknxworks.sumctrl.ui.components.ChoiceInput
 import com.vknxworks.sumctrl.ui.components.CtrlCard
-import com.vknxworks.sumctrl.ui.components.PickerField
-import com.vknxworks.sumctrl.ui.components.PillButton
-import com.vknxworks.sumctrl.ui.settings.CURRENCIES
-import com.vknxworks.sumctrl.ui.settings.currencyLabel
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Event
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.runtime.remember
-import kotlinx.coroutines.launch
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import com.vknxworks.sumctrl.ui.components.CtrlTextField
 import com.vknxworks.sumctrl.ui.components.FieldNote
 import com.vknxworks.sumctrl.ui.components.NumberInput
+import com.vknxworks.sumctrl.ui.components.PickerField
+import com.vknxworks.sumctrl.ui.components.PillButton
 import com.vknxworks.sumctrl.ui.components.ScreenTopBar
 import com.vknxworks.sumctrl.ui.components.SectionLabel
+import com.vknxworks.sumctrl.ui.components.largeText
 import com.vknxworks.sumctrl.ui.components.rememberNumFmt
 import com.vknxworks.sumctrl.ui.components.topDivider
+import com.vknxworks.sumctrl.ui.settings.CURRENCIES
+import com.vknxworks.sumctrl.ui.settings.currencyLabel
 import com.vknxworks.sumctrl.ui.theme.CtrlColors
 import com.vknxworks.sumctrl.ui.theme.CtrlShapes
 import com.vknxworks.sumctrl.ui.theme.CtrlType
 import com.vknxworks.sumctrl.ui.theme.Gutter
 import java.math.BigDecimal
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import kotlinx.coroutines.launch
 
 private fun num(s: String): BigDecimal? = NumFmt.parse(s)
 
@@ -497,24 +500,12 @@ private fun ColumnScope.LoanTool(fmt: NumFmt) {
             SectionLabel(stringResource(R.string.loan_table))
             val shown = if (showAll) loan.rows else loan.rows.take(LOAN_ROWS_FIRST)
             CtrlCard(Modifier.fillMaxWidth(), padding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
-                // Five columns don't fit with large text: each month then names its amounts itself.
-                if (!largeText()) LoanLine(
-                    stringResource(R.string.loan_col_month),
-                    stringResource(R.string.loan_col_payment),
-                    stringResource(R.string.loan_col_interest),
-                    stringResource(R.string.loan_col_principal),
-                    stringResource(R.string.loan_col_balance),
-                    header = true,
-                )
-                shown.forEach { row ->
-                    LoanLine(
-                        row.month.toString(),
-                        fmt.grouped(row.payment.toPlainString()),
-                        fmt.grouped(row.interest.toPlainString()),
-                        fmt.grouped(row.principal.toPlainString()),
-                        fmt.grouped(row.balance.toPlainString()),
-                    )
-                }
+                LoanTable(remember(shown, fmt) {
+                    shown.map { row ->
+                        listOf(row.month.toString()) +
+                            listOf(row.payment, row.interest, row.principal, row.balance).map { fmt.grouped(it.toPlainString()) }
+                    }
+                })
             }
             if (!showAll && loan.rows.size > LOAN_ROWS_FIRST) {
                 PillButton(stringResource(R.string.loan_show_all, loan.rows.size), onClick = { showAll = true })
@@ -526,27 +517,57 @@ private fun ColumnScope.LoanTool(fmt: NumFmt) {
 
 private const val LOAN_ROWS_FIRST = 24
 
+/**
+ * The months under each other, every column as wide as what stands in it. Where the five don't fit next to each other
+ * (large text, large amounts), each month names its amounts itself.
+ */
 @Composable
-private fun LoanLine(month: String, payment: String, interest: String, principal: String, balance: String, header: Boolean = false) {
-    val style = if (header) CtrlType.Label else CtrlType.Data
-    val color = if (header) CtrlColors.Muted else CtrlColors.Text
-    if (largeText()) {
-        val names = listOf(R.string.loan_col_payment, R.string.loan_col_interest, R.string.loan_col_principal, R.string.loan_col_balance)
-        Column(Modifier.fillMaxWidth().topDivider().padding(horizontal = 16.dp, vertical = 10.dp)) {
-            Text(month, style = CtrlType.LabelStrong, color = CtrlColors.AccentText)
-            listOf(payment, interest, principal, balance).forEachIndexed { i, v ->
-                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(stringResource(names[i]), style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted)
-                    Text(v, style = style, color = color)
-                }
+private fun LoanTable(rows: List<List<String>>) {
+    val heads = listOf(R.string.loan_col_month, R.string.loan_col_payment, R.string.loan_col_interest, R.string.loan_col_principal, R.string.loan_col_balance)
+        .map { stringResource(it) }
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // One pixel more: a measured width is rounded.
+        val widths = heads.mapIndexed { i, head ->
+            1 + maxOf(
+                measurer.measure(head, CtrlType.Label, maxLines = 1).size.width,
+                measurer.measure(rows.maxByOrNull { it[i].length }?.get(i).orEmpty(), CtrlType.Data, maxLines = 1).size.width,
+            )
+        }
+        // The padding at both sides, and the space between the columns.
+        val fits = widths.sum() + with(LocalDensity.current) { (24.dp + LOAN_GAP * 4).roundToPx() } <= constraints.maxWidth
+        Column(Modifier.fillMaxWidth()) {
+            if (fits) LoanLine(heads, widths, header = true)
+            rows.forEach { if (fits) LoanLine(it, widths) else LoanMonth(it, heads) }
+        }
+    }
+}
+
+private val LOAN_GAP = 8.dp
+
+@Composable
+private fun LoanMonth(cells: List<String>, heads: List<String>) {
+    Column(Modifier.fillMaxWidth().topDivider().padding(horizontal = 16.dp, vertical = 10.dp)) {
+        Text(cells[0], style = CtrlType.LabelStrong, color = CtrlColors.AccentText)
+        for (i in 1..4) {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(heads[i], style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted)
+                Text(cells[i], style = CtrlType.Data, color = CtrlColors.Text)
             }
         }
-        return
     }
-    Row(Modifier.fillMaxWidth().topDivider().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(month, style = style, color = color, modifier = Modifier.weight(0.5f))
-        listOf(payment, interest, principal, balance).forEach {
-            Text(it, style = style, color = color, textAlign = TextAlign.End, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+}
+
+@Composable
+private fun LoanLine(cells: List<String>, widths: List<Int>, header: Boolean = false) {
+    val style = if (header) CtrlType.Label else CtrlType.Data
+    val color = if (header) CtrlColors.Muted else CtrlColors.Text
+    Row(Modifier.fillMaxWidth().topDivider().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+        cells.forEachIndexed { i, cell ->
+            Text(
+                cell, style = style, color = color, textAlign = if (i == 0) TextAlign.Start else TextAlign.End, maxLines = 1,
+                modifier = Modifier.width(with(LocalDensity.current) { widths[i].toDp() }),
+            )
         }
     }
 }
