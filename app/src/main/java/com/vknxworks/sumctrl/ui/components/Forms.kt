@@ -157,7 +157,8 @@ fun NumberInput(
         label,
         value,
         onChange = { t ->
-            val ok = if (decimals) t.all { it.isDigit() || it == ',' || it == '.' || it == '-' } else t.all { it.isDigit() }
+            // A whole number keeps its point too: left out, 1.5 would become 15. Such a number gives no result.
+            val ok = t.all { it.isDigit() || it == ',' || it == '.' || it == '-' }
             if (ok && t.length <= 14) onChange(t)
         },
         modifier = modifier,

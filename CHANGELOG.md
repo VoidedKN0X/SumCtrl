@@ -4,6 +4,15 @@ What changed in each SumCtrl release. Every release on the [Releases page](https
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.12.5 (2027-01-01)
+
+Checked before this release was published, with builds shrunk like the released one, without internet, and without a crash. **On a Samsung Galaxy S9:** updated from 0.12.4 with the app lock on, where a wrong PIN was refused and the right one opened the app; a new PIN, with Back tapped twice while it was being saved; the lock off and on again, with restarts; the calculator, with a note in its history; instalments over 1.5 months, which gave no result, and over 12; the last weeks of a month in the calendar, with the phone on its side; ten settings changed, which were kept after a restart; and its tallest panel, the choice of a currency, in six text sizes on its side and in three upright: opened, an entry tapped, scrolled to its last line and closed with Back. **Not tried:** new exchange rates, and a real fingerprint; nothing in them changed.
+
+### Fixed
+- **A panel that fills almost the whole screen reacts to taps.** In two of the Ctrl apps, such a panel took no tap and didn't close with Back, with the phone on its side or with large text. SumCtrl has the same kind of panel; a narrow strip above it stays free now.
+- **The number of months and the number of people stay as you type them.** The point was left out before, so that 1.5 became 15. Only whole numbers give a result.
+- With the phone on its side, a date in the last weeks of a month can be picked: the calendar scrolls. Those weeks lay under the buttons.
+
 ## v0.12.4 (2026-12-31)
 
 Checked before this release was published, with test builds shrunk like the released one, without a crash of SumCtrl.

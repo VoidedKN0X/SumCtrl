@@ -463,7 +463,8 @@ private fun ColumnScope.DatesTool() {
             },
             dismissButton = { TextButton(onClick = { picking = 0 }) { Text(stringResource(R.string.cancel)) } },
         ) {
-            DatePicker(state)
+            // On a phone on its side the last weeks lay under the buttons.
+            DatePicker(state, Modifier.verticalScroll(rememberScrollState()))
         }
     }
 }
